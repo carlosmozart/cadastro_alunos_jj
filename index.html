@@ -1633,7 +1633,7 @@ function tabelasParaPlanilha(lista){
 /* Sem cabeçalhos customizados de propósito: o corpo sai como text/plain,
    o que evita o preflight OPTIONS que o Apps Script não responde. */
 async function nuvemChamar(payload){
-  if(!NUVEM.url) throw new Error("informe a URL do aplicativo da Web");
+  if(!NUVEM.url) throw new Error("preencha o campo \"URL do aplicativo da Web\" (a que termina em /exec)");
   if(!/^https:\/\/script\.google\.com\/.*\/exec$/.test(NUVEM.url.trim()))
     throw new Error("a URL deve começar com https://script.google.com/ e terminar em /exec");
   let r;
@@ -1748,6 +1748,18 @@ async function nuvemPuxarInicial(){
   }
 }
 
+/* Os botoes de acao leem os campos abertos: ninguem precisa lembrar de
+   clicar em Salvar configuracao antes de testar. */
+function aplicarCamposNuvem(){
+  const dlg = $("#dlg-nuvem");
+  if(!dlg || !dlg.open) return;
+  NUVEM.url = $("#n-url").value.trim();
+  NUVEM.token = $("#n-token").value.trim();
+  NUVEM.planilha = $("#n-planilha").value.trim();
+  NUVEM.auto = $("#n-auto").checked;
+  salvarNuvem();
+}
+
 function abrirNuvem(){
   $("#n-url").value = NUVEM.url || "";
   $("#n-token").value = NUVEM.token || "";
@@ -1846,10 +1858,11 @@ function init(){
 
   // nuvem
   $("#btn-nuvem").onclick = abrirNuvem;
-  $("#n-enviar").onclick = () => nuvemEnviar(false);
-  $("#n-baixar").onclick = nuvemBaixar;
-  $("#n-testar").onclick = nuvemTestar;
+  $("#n-enviar").onclick = () => { aplicarCamposNuvem(); nuvemEnviar(false); };
+  $("#n-baixar").onclick = () => { aplicarCamposNuvem(); nuvemBaixar(); };
+  $("#n-testar").onclick = () => { aplicarCamposNuvem(); nuvemTestar(); };
   $("#n-abrir").onclick = () => {
+    aplicarCamposNuvem();
     if(NUVEM.planilha) window.open(NUVEM.planilha, "_blank", "noopener");
     else toast("Informe o link da planilha no campo acima.");
   };

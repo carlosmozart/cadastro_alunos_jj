@@ -28,7 +28,7 @@
  * ============================================================================
  */
 
-const TOKEN = 'troque-isto-por-uma-senha-longa-e-aleatoria';
+const TOKEN = 'pt3qxw0bgimfz7e4dhnyurc98jlk1oa52s6v'
 
 const ABA_ALUNOS = 'Alunos';
 const ABA_CONFIG = 'Academia';
