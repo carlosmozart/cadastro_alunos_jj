@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro de Atletas — Jiu-Jitsu</title>
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jiu-Jitsu">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/* ============================== TOKENS ============================== */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface-2:#f8fafc; --line:#e2e8f0;
+  --text:#0f172a; --muted:#64748b; --faint:#94a3b8;
+  --accent:#1d4ed8; --accent-soft:#e6edff; --accent-text:#1e40af;
+  --danger:#b91c1c; --danger-soft:#fee2e2;
+  --ok:#15803d; --ok-soft:#dcfce7;
+  --warn:#a16207; --warn-soft:#fef3c7;
+  --gold:#b45309; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+  --radius:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1120; --surface:#111827; --surface-2:#0f172a; --line:#1f2937;
+    --text:#e5e7eb; --muted:#94a3b8; --faint:#64748b;
+    --accent:#3b82f6; --accent-soft:#172554; --accent-text:#93c5fd;
+    --danger:#f87171; --danger-soft:#3f1414;
+    --ok:#4ade80; --ok-soft:#0f2e1b;
+    --warn:#fbbf24; --warn-soft:#3a2c07;
+    --gold:#fbbf24; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1120; --surface:#111827; --surface-2:#0f172a; --line:#1f2937;
+  --text:#e5e7eb; --muted:#94a3b8; --faint:#64748b;
+  --accent:#3b82f6; --accent-soft:#172554; --accent-text:#93c5fd;
+  --danger:#f87171; --danger-soft:#3f1414;
+  --ok:#4ade80; --ok-soft:#0f2e1b;
+  --warn:#fbbf24; --warn-soft:#3a2c07;
+  --gold:#fbbf24; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+
+/* ============================== BASE ============================== */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;font-weight:650;line-height:1.25}
+button{font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent-text)}
+
+/* ============================== TOPBAR ============================== */
+.topbar{
+  position:sticky;top:0;z-index:40;background:var(--surface);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1240px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;min-width:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(145deg,#1e293b,#0f172a);
+  display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.brand-mark span{
+  display:block;width:22px;height:7px;border-radius:2px;
+  background:linear-gradient(to bottom,#1d4ed8 55%,#111 55%);
+  box-shadow:0 5px 0 -1px #c62828;
+}
+.brand h1{font-size:16px;letter-spacing:-.2px}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+
+/* ============================== BUTTONS ============================== */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;justify-content:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 13px;cursor:pointer;font-size:14px;font-weight:550;
+  transition:.15s background,.15s border-color,.15s transform;white-space:nowrap;
+}
+.btn:hover{background:var(--surface-2);border-color:var(--faint)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(1.08);background:var(--accent);border-color:var(--accent)}
+.btn-ghost{background:transparent;border-color:transparent}
+.btn-ghost:hover{background:var(--surface-2);border-color:var(--line)}
+.btn-danger{color:var(--danger);border-color:transparent;background:transparent}
+.btn-danger:hover{background:var(--danger-soft);border-color:transparent}
+.btn-sm{padding:5px 9px;font-size:13px;border-radius:8px}
+.btn-icon{padding:7px;width:34px;height:34px}
+.ico{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============================== LAYOUT ============================== */
+main{max-width:1240px;margin:0 auto;padding:22px 20px 80px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.6px;line-height:1.1}
+.stat span{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+
+.toolbar{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.search{position:relative;flex:1 1 260px;min-width:200px}
+.search .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.search input{width:100%;padding:9px 12px 9px 34px}
+input,select,textarea{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;
+  transition:.15s border-color,.15s box-shadow;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+select{cursor:pointer}
+.sel-inline{width:auto;min-width:150px}
+
+/* ============================== TABLE ============================== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead th{
+  text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);
+  font-weight:700;padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap;
+}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer;transition:.12s background}
+tbody tr:hover{background:var(--surface-2)}
+.nome-cell{font-weight:600}
+.nome-cell small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.acoes{display:flex;gap:4px;justify-content:flex-end}
+.empty{padding:56px 20px;text-align:center;color:var(--muted)}
+.empty h3{margin-bottom:6px;font-size:17px;color:var(--text)}
+
+/* ============================== BELT ============================== */
+.belt{display:inline-flex;width:92px;height:17px;border-radius:3px;overflow:hidden;border:1px solid rgba(0,0,0,.28);vertical-align:middle;box-shadow:inset 0 -3px 6px rgba(0,0,0,.15)}
+.belt-body{flex:1}
+.belt-tip{width:32px;display:flex;align-items:center;gap:2.5px;padding:0 3.5px}
+.belt-tip i{width:3px;height:100%;background:#fff;display:block;border-radius:.5px}
+.belt-wrap{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.belt-wrap span{font-size:13.5px}
+.grau-badge{font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* ============================== BADGES ============================== */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.3px;white-space:nowrap}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-no{background:var(--surface-2);color:var(--faint);box-shadow:inset 0 0 0 1px var(--line)}
+.badge-medal{background:var(--warn-soft);color:var(--gold)}
+.badge-accent{background:var(--accent-soft);color:var(--accent-text)}
+
+/* ============================== FICHA ============================== */
+.ficha-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.avatar{
+  width:62px;height:62px;border-radius:16px;flex:none;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent-text);font-weight:700;font-size:22px;letter-spacing:-.5px;
+}
+.ficha-head h2{font-size:23px;letter-spacing:-.4px}
+.ficha-head .meta{color:var(--muted);font-size:13.5px;margin-top:3px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+.panel-h{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface-2);display:flex;align-items:center;gap:10px}
+.panel-h h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-right:auto}
+.panel-b{padding:16px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-items:baseline}
+.dl dt{color:var(--muted);font-size:13px;white-space:nowrap}
+.dl dd{margin:0;font-weight:550;overflow-wrap:anywhere}
+
+.timeline{position:relative;padding-left:22px}
+.timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 15px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--faint)}
+.tl-item[data-k="faixa"]::before{border-color:var(--accent);background:var(--accent)}
+.tl-item[data-k="grau"]::before{border-color:var(--accent)}
+.tl-item[data-k="camp"]::before{border-color:var(--gold)}
+.tl-item[data-k="inicio"]::before{border-color:var(--ok);background:var(--ok)}
+.tl-date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl-txt{font-weight:550}
+
+/* ============================== FORM ============================== */
+dialog{
+  border:1px solid var(--line);border-radius:16px;padding:0;background:var(--surface);color:var(--text);
+  width:min(900px,calc(100vw - 28px));max-height:calc(100vh - 48px);box-shadow:0 24px 70px rgba(0,0,0,.28);
+}
+dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(2px)}
+.dlg-h{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);padding:15px 20px;display:flex;align-items:center;gap:12px;z-index:2}
+.dlg-h h2{font-size:17px;margin-right:auto}
+.dlg-b{padding:20px;overflow:auto}
+.dlg-f{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:13px 20px;display:flex;gap:9px;justify-content:flex-end;z-index:2}
+form{display:contents}
+fieldset{border:0;padding:0;margin:0 0 22px}
+fieldset:last-of-type{margin-bottom:0}
+legend{
+  font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--accent-text);font-weight:700;
+  padding:0 0 10px;width:100%;border-bottom:1px solid var(--line);margin-bottom:14px;
+}
+.row{display:grid;gap:13px;grid-template-columns:repeat(12,1fr)}
+.f{display:flex;flex-direction:column;gap:5px;grid-column:span 12}
+.f label{font-size:12.5px;font-weight:600;color:var(--muted)}
+.f .hint{font-size:11.5px;color:var(--faint);font-weight:400}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c9{grid-column:span 9}
+/* .f tambem e usado dentro de grids proprios (graus, repetidores):
+   nesses casos o span 12 do formulario nao vale. */
+.graus-mini>.f,.rep-row>.f{grid-column:auto}
+@media (max-width:720px){.c3,.c4,.c6,.c8,.c9{grid-column:span 12}}
+.check{
+  display:flex;align-items:center;gap:11px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:10px;padding:11px 13px;cursor:pointer;user-select:none;
+}
+.check input{width:19px;height:19px;flex:none;accent-color:var(--accent);cursor:pointer}
+.check>span{display:block;min-width:0}
+.check .lbl{display:block;font-weight:600;font-size:14px}
+.check .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+/* repeaters */
+.rep{display:flex;flex-direction:column;gap:9px}
+.rep-row{
+  display:grid;gap:9px;align-items:end;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:10px;padding:11px;
+}
+.rep-camp{grid-template-columns:minmax(0,2.2fr) 130px 140px minmax(0,1.2fr) 36px}
+.rep-grad{grid-template-columns:minmax(0,1.4fr) 130px minmax(0,2.2fr) 36px}
+@media (max-width:860px){.rep-camp,.rep-grad{grid-template-columns:1fr}}
+.rep-row .f label{font-size:11px}
+.graus-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.graus-mini input{padding:7px 8px;font-size:12.5px}
+.rep-del{align-self:end;margin-bottom:1px}
+.rep-empty{color:var(--faint);font-size:13.5px;padding:10px 2px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:99;opacity:0;pointer-events:none;transition:.22s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast .t{background:#0f172a;color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;font-weight:550;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+
+/* ============================== PRINT ============================== */
+.nuvem-dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.nuvem-dot[data-e="ok"]{background:var(--ok)}
+.nuvem-dot[data-e="pendente"]{background:var(--warn)}
+.nuvem-dot[data-e="enviando"]{background:var(--accent);animation:pulsa 1s infinite}
+.nuvem-dot[data-e="erro"]{background:var(--danger)}
+@keyframes pulsa{50%{opacity:.2}}
+.sync-status{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13.5px;margin-bottom:16px}
+.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.passos li{counter-increment:p;position:relative;padding-left:31px;font-size:13.5px;line-height:1.55}
+.passos li::before{content:counter(p);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.passos code,.aviso-seg code{background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12px}
+.aviso-seg{margin-top:14px;background:var(--warn-soft);color:var(--warn);border-radius:9px;padding:11px 13px;font-size:12.5px;line-height:1.5;font-weight:550}
+details.guia{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:16px}
+details.guia>summary{padding:11px 13px;cursor:pointer;font-weight:600;font-size:13.5px;background:var(--surface-2);user-select:none}
+details.guia>div{padding:15px 14px;border-top:1px solid var(--line)}
+#lista-card{overflow-x:auto}
+.tw{overflow-x:auto}
+#aviso-sync{background:var(--accent-soft);color:var(--accent-text);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13.5px;font-weight:600;line-height:1.7;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+@media (max-width:700px){
+  .col-sec{display:none}
+  .graus-mini{grid-template-columns:repeat(2,1fr)}
+  .topbar-in{padding:10px 14px;gap:8px}
+  main{padding:16px 14px 60px}
+  .brand small{display:none}
+  .brand h1{font-size:15px}
+  .stat b{font-size:22px}
+  .ficha-head h2{font-size:19px}
+  .dlg-b{padding:16px 14px}
+  .dlg-h,.dlg-f{padding:12px 14px}
+}
+#aviso{background:var(--warn-soft);color:var(--warn);border:1px solid var(--line);border-left:4px solid currentColor;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13.5px;font-weight:600;line-height:1.45}
+#print-root{display:none}
+@media print{
+  @page{size:A4;margin:13mm}
+  body{background:#fff!important;color:#000!important}
+  .topbar,main,dialog,#toast{display:none!important}
+  #print-root{display:block!important}
+}
+.pr{font:11.5pt/1.45 "Segoe UI",Arial,sans-serif;color:#000}
+.pr-head{display:flex;align-items:flex-start;gap:14px;border-bottom:2.5px solid #111;padding-bottom:10px;margin-bottom:14px}
+.pr-head .pr-logo{width:40px;height:40px;border-radius:9px;background:#111;display:grid;place-items:center;flex:none}
+.pr-head .pr-logo i{display:block;width:24px;height:8px;background:linear-gradient(to bottom,#1d4ed8 55%,#000 55%);border-radius:2px;box-shadow:0 5px 0 -1px #c62828}
+.pr-head h1{font-size:16pt;letter-spacing:-.3px}
+.pr-head .sub{font-size:9.5pt;color:#444;margin-top:2px}
+.pr-head .right{margin-left:auto;text-align:right;font-size:9pt;color:#444}
+.pr h2{font-size:10pt;text-transform:uppercase;letter-spacing:.8px;background:#eceff3;border-left:3.5px solid #111;padding:5px 9px;margin:16px 0 9px}
+.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.pr-f{display:flex;gap:7px;border-bottom:1px dotted #bbb;padding:3.5px 0;font-size:10.5pt;break-inside:avoid}
+.pr-f b{color:#444;font-weight:600;min-width:135px}
+.pr-f span{font-weight:600}
+.pr-full{grid-column:1/-1}
+.pr table{width:100%;border-collapse:collapse;font-size:10pt}
+.pr th{background:#eceff3;text-align:left;padding:5px 7px;border:1px solid #b9c0c9;font-size:8.5pt;text-transform:uppercase;letter-spacing:.4px}
+.pr td{padding:5px 7px;border:1px solid #ccd2da}
+.pr tr{break-inside:avoid}
+.pr .center{text-align:center}
+.pr-note{font-size:9.5pt;color:#555;padding:6px 0}
+.pr-foot{margin-top:20px;border-top:1px solid #999;padding-top:7px;font-size:8.5pt;color:#555;display:flex;justify-content:space-between}
+.pr-sign{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:40px;text-align:center;font-size:9.5pt;break-inside:avoid}
+.pr-sign div{border-top:1px solid #111;padding-top:5px}
+.pr-page{break-after:page}
+.pr-belt{display:inline-flex;width:70px;height:12px;border:1px solid #444;border-radius:2px;overflow:hidden;vertical-align:middle;margin-right:6px}
+.pr-belt .b{flex:1}
+.pr-belt .t{width:24px;display:flex;align-items:center;gap:2px;padding:0 2.5px}
+.pr-belt .t i{width:2.5px;height:100%;background:#fff;display:block}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark"><span></span></div>
+      <div>
+        <h1 id="brand-title">Cadastro de Atletas</h1>
+        <small id="brand-sub">Jiu-Jitsu · controle de graduações e competições</small>
+      </div>
+    </div>
+    <button class="btn btn-sm" id="btn-nuvem" title="Sincronização não configurada">
+      <span class="nuvem-dot"></span>
+      <svg class="ico" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      Nuvem
+    </button>
+    <button class="btn btn-sm" id="btn-config" title="Configurar academia">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Academia
+    </button>
+    <button class="btn btn-icon" id="btn-theme" title="Alternar tema claro/escuro">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div id="aviso" hidden></div>
+  <div id="aviso-sync" hidden></div>
+
+  <!-- ======================= LISTA ======================= -->
+  <section id="view-lista">
+    <div class="stats" id="stats"></div>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Buscar por nome, telefone, filiação ou evento…" autocomplete="off">
+      </div>
+      <select id="f-faixa" class="sel-inline" title="Filtrar por faixa"><option value="">Todas as faixas</option></select>
+      <select id="filtro-cbjj" class="sel-inline" title="Filtrar por filiação CBJJ">
+        <option value="">CBJJ: todos</option>
+        <option value="1">Somente FILIADOS</option>
+        <option value="0">Somente NÃO FILIADOS</option>
+      </select>
+      <button class="btn" id="btn-pdf-geral" title="Gerar relatório geral em PDF">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+        Relatório PDF
+      </button>
+      <button class="btn" id="btn-export" title="Exportar backup (.json) / planilha (.csv)">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Exportar
+      </button>
+      <button class="btn" id="btn-import" title="Importar backup .json">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 8l5-5 5 5"/><path d="M12 3v12"/></svg>
+        Importar
+      </button>
+      <button class="btn btn-primary" id="btn-novo">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Novo aluno
+      </button>
+      <input type="file" id="file-import" accept="application/json,.json" hidden>
+    </div>
+
+    <div class="card" id="lista-card"></div>
+  </section>
+
+  <!-- ======================= FICHA ======================= -->
+  <section id="view-ficha" hidden></section>
+</main>
+
+<!-- ======================= DIALOG: ALUNO ======================= -->
+<dialog id="dlg-aluno">
+  <form method="dialog" id="form-aluno">
+    <div class="dlg-h">
+      <h2 id="dlg-title">Novo aluno</h2>
+      <button type="button" class="btn btn-icon btn-ghost" data-close aria-label="Fechar">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="dlg-b">
+      <input type="hidden" id="f-id">
+
+      <fieldset>
+        <legend>1. Dados pessoais</legend>
+        <div class="row">
+          <div class="f c8"><label for="f-nome">Nome completo *</label>
+            <input id="f-nome" required placeholder="Ex.: João Pedro da Silva Souza"></div>
+          <div class="f c4"><label for="f-tel">Número de telefone</label>
+            <input id="f-tel" inputmode="tel" placeholder="(00) 00000-0000"></div>
+          <div class="f c6"><label for="f-pai">Filiação — Pai</label>
+            <input id="f-pai" placeholder="Nome do pai"></div>
+          <div class="f c6"><label for="f-mae">Filiação — Mãe</label>
+            <input id="f-mae" placeholder="Nome da mãe"></div>
+          <div class="f c4"><label for="f-nasc">Data de nascimento</label>
+            <input id="f-nasc" type="date"></div>
+          <div class="f c8"><label for="f-obs">Observações</label>
+            <input id="f-obs" placeholder="Responsável, restrições médicas, turma, etc."></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Situação atual no Jiu-Jitsu</legend>
+        <div class="row">
+          <div class="f c4"><label for="f-inicio">Início no Jiu-Jitsu</label>
+            <input id="f-inicio" type="date"></div>
+          <div class="f c4"><label for="f-faixa-atual">Faixa atual</label>
+            <select id="f-faixa-atual"></select></div>
+          <div class="f c4"><label for="f-dt-grad">Data da última graduação <span class="hint">(recebimento da faixa)</span></label>
+            <input id="f-dt-grad" type="date"></div>
+
+          <div class="f c9"><label>Datas dos graus da faixa atual <span class="hint">— cada faixa acumula até 4 graus</span></label>
+            <div class="graus-mini" id="graus-atual">
+              <div class="f"><label for="f-g1">1º grau</label><input id="f-g1" type="date"></div>
+              <div class="f"><label for="f-g2">2º grau</label><input id="f-g2" type="date"></div>
+              <div class="f"><label for="f-g3">3º grau</label><input id="f-g3" type="date"></div>
+              <div class="f"><label for="f-g4">4º grau</label><input id="f-g4" type="date"></div>
+            </div>
+          </div>
+          <div class="f c3"><label for="f-peso-kg">Peso aferido (kg)</label>
+            <input id="f-peso-kg" type="number" step="0.1" min="0" placeholder="Ex.: 76.4"></div>
+
+          <div class="f c6"><label for="f-cat">Categoria de peso atual</label>
+            <select id="f-cat"></select></div>
+          <div class="f c6"><label>Confederação Brasileira de Jiu-Jitsu</label>
+            <label class="check" for="f-cbjj">
+              <input type="checkbox" id="f-cbjj">
+              <span>
+                <span class="lbl" id="f-cbjj-lbl">NÃO FILIADO</span>
+                <span class="sub">Marque se o aluno possui cadastro na CBJJ</span>
+              </span>
+            </label>
+          </div>
+          <div class="f c6" id="wrap-cbjj-id" hidden><label for="f-cbjj-id">Registro / ID CBJJ <span class="hint">(opcional)</span></label>
+            <input id="f-cbjj-id" placeholder="Número de registro"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Histórico de graduações anteriores</legend>
+        <div class="rep" id="rep-grad"></div>
+        <button type="button" class="btn btn-sm" id="add-grad" style="margin-top:10px">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Adicionar faixa anterior
+        </button>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Campeonatos</legend>
+        <div class="rep" id="rep-camp"></div>
+        <button type="button" class="btn btn-sm" id="add-camp" style="margin-top:10px">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Adicionar campeonato
+        </button>
+      </fieldset>
+    </div>
+    <div class="dlg-f">
+      <button type="button" class="btn" data-close>Cancelar</button>
+      <button type="submit" class="btn btn-primary">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        Salvar aluno
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ======================= DIALOG: PROMOVER ======================= -->
+<dialog id="dlg-prom">
+  <form method="dialog" id="form-prom">
+    <div class="dlg-h"><h2>Promover de faixa</h2>
+      <button type="button" class="btn btn-icon btn-ghost" data-close aria-label="Fechar">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="dlg-b">
+      <p class="rep-empty" style="margin-top:0">A faixa atual e seus graus serão movidos para o histórico de graduações.</p>
+      <div class="row">
+        <div class="f c6"><label for="p-faixa">Nova faixa</label><select id="p-faixa"></select></div>
+        <div class="f c6"><label for="p-data">Data da graduação</label><input id="p-data" type="date" required></div>
+      </div>
+    </div>
+    <div class="dlg-f">
+      <button type="button" class="btn" data-close>Cancelar</button>
+      <button type="submit" class="btn btn-primary">Confirmar promoção</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ======================= DIALOG: GRAU ======================= -->
+<dialog id="dlg-grau">
+  <form method="dialog" id="form-grau">
+    <div class="dlg-h"><h2>Registrar grau</h2>
+      <button type="button" class="btn btn-icon btn-ghost" data-close aria-label="Fechar">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="dlg-b">
+      <p class="rep-empty" style="margin-top:0" id="grau-info"></p>
+      <div class="f"><label for="g-data">Data em que recebeu o grau</label><input id="g-data" type="date" required></div>
+    </div>
+    <div class="dlg-f">
+      <button type="button" class="btn" data-close>Cancelar</button>
+      <button type="submit" class="btn btn-primary">Registrar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ======================= DIALOG: EXPORTAR ======================= -->
+<dialog id="dlg-exp">
+  <div class="dlg-h"><h2>Exportar dados</h2>
+    <button type="button" class="btn btn-icon btn-ghost" data-close aria-label="Fechar">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="dlg-b">
+    <div class="row">
+      <div class="f c6"><button class="btn" id="exp-json" style="justify-content:flex-start;padding:14px">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span style="text-align:left"><b style="display:block">Backup completo (.json)</b>
+        <small style="color:var(--muted);font-weight:400">Todos os dados. Use para restaurar ou levar para outro computador.</small></span>
+      </button></div>
+      <div class="f c6"><button class="btn" id="exp-csv" style="justify-content:flex-start;padding:14px">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>
+        <span style="text-align:left"><b style="display:block">Planilha de alunos (.csv)</b>
+        <small style="color:var(--muted);font-weight:400">Abre no Excel / Google Planilhas.</small></span>
+      </button></div>
+      <div class="f c6"><button class="btn" id="exp-csv-camp" style="justify-content:flex-start;padding:14px">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 4h12v5a6 6 0 0 1-12 0z"/><path d="M9 21h6M12 15v6"/></svg>
+        <span style="text-align:left"><b style="display:block">Campeonatos (.csv)</b>
+        <small style="color:var(--muted);font-weight:400">Um registro por participação em evento.</small></span>
+      </button></div>
+      <div class="f c6"><button class="btn" id="exp-pdf" style="justify-content:flex-start;padding:14px">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+        <span style="text-align:left"><b style="display:block">Fichas completas (PDF)</b>
+        <small style="color:var(--muted);font-weight:400">Uma ficha por página, de todos os alunos filtrados.</small></span>
+      </button></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ======================= DIALOG: CONFIG ======================= -->
+<dialog id="dlg-cfg">
+  <form method="dialog" id="form-cfg">
+    <div class="dlg-h"><h2>Dados da academia</h2>
+      <button type="button" class="btn btn-icon btn-ghost" data-close aria-label="Fechar">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="dlg-b">
+      <p class="rep-empty" style="margin-top:0">Aparece no cabeçalho dos relatórios em PDF.</p>
+      <div class="row">
+        <div class="f c8"><label for="c-nome">Nome da academia / equipe</label><input id="c-nome" placeholder="Ex.: Academia Gracie Barra — Unidade Centro"></div>
+        <div class="f c4"><label for="c-prof">Professor responsável</label><input id="c-prof" placeholder="Nome do professor"></div>
+        <div class="f c12" style="grid-column:span 12"><label for="c-end">Endereço / contato</label><input id="c-end" placeholder="Rua, nº — Cidade/UF · (00) 0000-0000"></div>
+      </div>
+    </div>
+    <div class="dlg-f">
+      <button type="button" class="btn" data-close>Cancelar</button>
+      <button type="submit" class="btn btn-primary">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ======================= DIALOG: NUVEM ======================= -->
+<dialog id="dlg-nuvem">
+  <form method="dialog" id="form-nuvem">
+    <div class="dlg-h"><h2>Nuvem — Google Planilhas</h2>
+      <button type="button" class="btn btn-icon btn-ghost" data-close aria-label="Fechar">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="dlg-b">
+      <div class="sync-status"><span class="nuvem-dot"></span><span id="sync-msg">Sincronização não configurada</span></div>
+      <div class="row">
+        <div class="f"><label for="n-url">URL do aplicativo da Web <span class="hint">(termina em /exec)</span></label>
+          <input id="n-url" placeholder="https://script.google.com/macros/s/AKfy…/exec"></div>
+        <div class="f c6"><label for="n-token">Token</label>
+          <input id="n-token" placeholder="a mesma senha definida no Apps Script"></div>
+        <div class="f c6"><label for="n-planilha">Link da planilha <span class="hint">(opcional)</span></label>
+          <input id="n-planilha" placeholder="https://docs.google.com/spreadsheets/…"></div>
+        <div class="f">
+          <label class="check" for="n-auto"><input type="checkbox" id="n-auto">
+            <span><span class="lbl">Enviar automaticamente</span>
+            <span class="sub">Atualiza a planilha alguns segundos depois de cada alteração.</span></span></label>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px">
+        <button type="button" class="btn btn-primary" id="n-enviar">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg> Enviar para a planilha</button>
+        <button type="button" class="btn" id="n-baixar">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg> Baixar da planilha</button>
+        <button type="button" class="btn" id="n-testar">Testar conexão</button>
+        <button type="button" class="btn" id="n-abrir">Abrir planilha</button>
+      </div>
+
+      <div class="rep-empty" style="padding:12px 2px 0;line-height:1.6">
+        A planilha é a fonte de verdade: ao abrir, cada aparelho baixa o que está nela.
+        Se houver alterações locais ainda não enviadas, o download é adiado e o app avisa,
+        para nenhum aparelho apagar o trabalho do outro.
+      </div>
+
+      <details class="guia"><summary>Como configurar — passo a passo</summary><div>
+        <ol class="passos">
+          <li>Crie uma planilha nova em <code>sheets.new</code> e dê um nome a ela.</li>
+          <li>Na planilha, abra o menu <b>Extensões › Apps Script</b>.</li>
+          <li>Apague tudo o que estiver no editor e cole o código (botão abaixo).</li>
+          <li>Troque o valor de <code>TOKEN</code> por uma senha longa e salve.</li>
+          <li>Clique em <b>Implantar › Nova implantação › Aplicativo da Web</b>.</li>
+          <li>Use <b>Executar como: Eu</b> e <b>Quem pode acessar: Qualquer pessoa</b>. Autorize o acesso quando o Google pedir — no aviso de app não verificado, clique em <b>Avançado</b> e prossiga.</li>
+          <li>Copie a URL terminada em <code>/exec</code> e cole nos campos acima, com o mesmo token.</li>
+          <li>Clique em <b>Testar conexão</b> e depois em <b>Enviar para a planilha</b>.</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px">
+          <button type="button" class="btn btn-sm" id="n-copiar">Copiar código do Apps Script</button>
+          <button type="button" class="btn btn-sm" id="n-baixar-gs">Baixar google-apps-script.gs</button>
+        </div>
+        <div class="aviso-seg">
+          A URL <code>/exec</code> fica acessível a quem a tiver — por isso o token. Como aqui há nomes de menores, filiação e telefones, trate URL e token como senha e não os publique.
+          Ao alterar o código depois, use <b>Implantar › Gerenciar implantações › editar › Versão: Nova versão</b>; criar uma implantação nova gera outra URL.
+        </div>
+      </div></details>
+    </div>
+    <div class="dlg-f">
+      <button type="button" class="btn" data-close>Fechar</button>
+      <button type="submit" class="btn btn-primary">Salvar configuração</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="text/plain" id="gs-code">/**
+ * ============================================================================
+ *  Cadastro de Atletas de Jiu-Jitsu — backend em Google Planilhas
+ * ============================================================================
+ *
+ *  COMO INSTALAR
+ *  1. Crie uma planilha nova em https://sheets.new e dê um nome a ela
+ *     (ex.: "Cadastro Jiu-Jitsu").
+ *  2. Na planilha: menu Extensões > Apps Script.
+ *  3. Apague o conteúdo do editor e cole TODO este arquivo.
+ *  4. Troque o valor de TOKEN abaixo por uma senha longa e sua.
+ *  5. Salve (ícone de disquete).
+ *  6. Clique em "Implantar" > "Nova implantação".
+ *       - Tipo: "Aplicativo da Web"
+ *       - Executar como: "Eu" (sua conta)
+ *       - Quem pode acessar: "Qualquer pessoa"
+ *  7. Autorize o acesso quando o Google pedir (aparece um aviso de app não
+ *     verificado: "Avançado" > "Acessar <nome do projeto>").
+ *  8. Copie a URL gerada (termina em /exec) e cole no app, em Nuvem.
+ *
+ *  IMPORTANTE: sempre que alterar este código, use "Implantar" >
+ *  "Gerenciar implantações" > editar (lápis) > Versão: "Nova versão".
+ *  Criar uma implantação nova gera outra URL.
+ *
+ *  SEGURANÇA: a URL /exec fica acessível a quem a tiver, por isso o TOKEN.
+ *  Não publique a URL nem o token. Como aqui há nomes de menores, telefones e
+ *  filiação, trate os dois como senha.
+ * ============================================================================
+ */
+
+const TOKEN = 'troque-isto-por-uma-senha-longa-e-aleatoria';
+
+const ABA_ALUNOS = 'Alunos';
+const ABA_CONFIG = 'Academia';
+const COL_JSON   = 'DADOS_JSON';
+
+/** Ponto de entrada das gravações e leituras vindas do app. */
+function doPost(e) {
+  try {
+    const req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+
+    if (req.token !== TOKEN) {
+      return saida({ ok: false, erro: 'Token inválido. Confira o campo Token no app.' });
+    }
+    if (req.acao === 'salvar')   return saida(salvarTudo(req));
+    if (req.acao === 'carregar') return saida(carregarTudo());
+    if (req.acao === 'ping')     return saida({ ok: true, servico: 'cadastro-jiujitsu' });
+
+    return saida({ ok: false, erro: 'Ação desconhecida: ' + req.acao });
+  } catch (err) {
+    return saida({ ok: false, erro: String(err && err.message ? err.message : err) });
+  }
+}
+
+/** Aberto no navegador, o /exec só confirma que a implantação está de pé. */
+function doGet() {
+  return saida({ ok: true, servico: 'cadastro-jiujitsu', versao: 1 });
+}
+
+function saida(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Gravação                                                                   */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * O app envia as tabelas já prontas (cabeçalho + linhas), então toda a regra
+ * de negócio — nomes de faixa, contagem de graus, medalhas — vive num lugar só.
+ * Aqui a planilha é reescrita por completo para espelhar o app.
+ */
+function salvarTudo(req) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const tabelas = req.tabelas || {};
+  const nomes = Object.keys(tabelas);
+
+  if (!nomes.length) return { ok: false, erro: 'Nenhuma tabela recebida.' };
+
+  nomes.forEach(function (nome) { escreverTabela(ss, nome, tabelas[nome]); });
+  escreverConfig(ss, req.config || {}, (req.alunos || []).length);
+
+  return {
+    ok: true,
+    alunos: (req.alunos || []).length,
+    abas: nomes,
+    em: new Date().toISOString()
+  };
+}
+
+function escreverTabela(ss, nome, tabela) {
+  const cab = tabela.cab || [];
+  const linhas = tabela.linhas || [];
+  if (!cab.length) return;
+
+  let sh = ss.getSheetByName(nome);
+  if (!sh) sh = ss.insertSheet(nome);
+  sh.clear();
+
+  // Normaliza o comprimento de cada linha para o setValues não recusar.
+  const dados = [cab].concat(linhas.map(function (l) {
+    const c = (l || []).slice(0, cab.length);
+    while (c.length < cab.length) c.push('');
+    return c.map(function (v) { return v == null ? '' : v; });
+  }));
+
+  const iJson = cab.indexOf(COL_JSON);
+  if (iJson >= 0) {
+    // JSON longo precisa ficar como texto puro, sem a planilha tentar interpretar.
+    sh.getRange(1, iJson + 1, dados.length, 1).setNumberFormat('@');
+  }
+
+  sh.getRange(1, 1, dados.length, cab.length).setValues(dados);
+
+  const hCab = sh.getRange(1, 1, 1, cab.length);
+  hCab.setFontWeight('bold').setBackground('#eceff3').setVerticalAlignment('middle');
+  sh.setFrozenRows(1);
+  sh.setRowHeight(1, 28);
+
+  try { sh.autoResizeColumns(1, Math.min(cab.length, 26)); } catch (err) {}
+
+  if (iJson >= 0) {
+    sh.setColumnWidth(iJson + 1, 120);
+    sh.hideColumns(iJson + 1);   // coluna técnica: é ela que devolve os dados ao app
+  }
+  if (linhas.length) {
+    sh.getRange(2, 1, linhas.length, cab.length).setVerticalAlignment('middle');
+  }
+}
+
+function escreverConfig(ss, cfg, qtd) {
+  let sh = ss.getSheetByName(ABA_CONFIG);
+  if (!sh) sh = ss.insertSheet(ABA_CONFIG);
+  sh.clear();
+  sh.getRange(1, 1, 6, 2).setValues([
+    ['Campo', 'Valor'],
+    ['Academia / equipe', cfg.academia || ''],
+    ['Professor responsável', cfg.professor || ''],
+    ['Endereço / contato', cfg.endereco || ''],
+    ['Alunos sincronizados', qtd],
+    ['Última sincronização', Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm:ss')]
+  ]);
+  sh.getRange(1, 1, 1, 2).setFontWeight('bold').setBackground('#eceff3');
+  sh.setFrozenRows(1);
+  sh.autoResizeColumns(1, 2);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Leitura                                                                    */
+/* -------------------------------------------------------------------------- */
+
+function carregarTudo() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(ABA_ALUNOS);
+  if (!sh) return { ok: true, alunos: [], config: lerConfig(ss) };
+
+  const vals = sh.getDataRange().getValues();
+  if (vals.length < 2) return { ok: true, alunos: [], config: lerConfig(ss) };
+
+  const cab = vals[0].map(String);
+  const iJson = cab.indexOf(COL_JSON);
+  if (iJson < 0) {
+    return { ok: false, erro: 'A aba "' + ABA_ALUNOS + '" não tem a coluna ' + COL_JSON +
+                             '. Envie os dados do app uma vez antes de baixar.' };
+  }
+
+  const alunos = [];
+  for (let i = 1; i < vals.length; i++) {
+    const s = String(vals[i][iJson] || '').trim();
+    if (!s) continue;
+    try { alunos.push(JSON.parse(s)); } catch (err) {}
+  }
+  return { ok: true, alunos: alunos, config: lerConfig(ss) };
+}
+
+function lerConfig(ss) {
+  const sh = ss.getSheetByName(ABA_CONFIG);
+  if (!sh) return null;
+  const v = sh.getDataRange().getValues();
+  const mapa = {};
+  v.forEach(function (l) { mapa[String(l[0])] = String(l[1] == null ? '' : l[1]); });
+  return {
+    academia:  mapa['Academia / equipe'] || '',
+    professor: mapa['Professor responsável'] || '',
+    endereco:  mapa['Endereço / contato'] || ''
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Teste manual: rode esta função no editor para conferir o acesso à planilha. */
+/* -------------------------------------------------------------------------- */
+function testarLeitura() {
+  const r = carregarTudo();
+  Logger.log('Alunos encontrados: ' + (r.alunos ? r.alunos.length : 0));
+  Logger.log(JSON.stringify(r.config));
+}
+</script>
+
+<div id="print-root"></div>
+<div id="toast"><div class="t"></div></div>
+
+<script>
+"use strict";
+/* ==================================================================
+   Cadastro de Atletas de Jiu-Jitsu — aplicação de arquivo único.
+   Dados ficam no localStorage do navegador + backup .json / .csv.
+   ================================================================== */
+
+/* --------------------------- Constantes --------------------------- */
+const FAIXAS = [
+  {id:"branca",          nome:"Branca",                  c1:"#f4f4f4"},
+  {id:"cinza-branca",    nome:"Cinza e Branca",          c1:"#9aa0a6", c2:"#f4f4f4"},
+  {id:"cinza",           nome:"Cinza",                   c1:"#9aa0a6"},
+  {id:"cinza-preta",     nome:"Cinza e Preta",           c1:"#9aa0a6", c2:"#151515"},
+  {id:"amarela-branca",  nome:"Amarela e Branca",        c1:"#f2c200", c2:"#f4f4f4"},
+  {id:"amarela",         nome:"Amarela",                 c1:"#f2c200"},
+  {id:"amarela-preta",   nome:"Amarela e Preta",         c1:"#f2c200", c2:"#151515"},
+  {id:"laranja-branca",  nome:"Laranja e Branca",        c1:"#ef6c00", c2:"#f4f4f4"},
+  {id:"laranja",         nome:"Laranja",                 c1:"#ef6c00"},
+  {id:"laranja-preta",   nome:"Laranja e Preta",         c1:"#ef6c00", c2:"#151515"},
+  {id:"verde-branca",    nome:"Verde e Branca",          c1:"#2e7d32", c2:"#f4f4f4"},
+  {id:"verde",           nome:"Verde",                   c1:"#2e7d32"},
+  {id:"verde-preta",     nome:"Verde e Preta",           c1:"#2e7d32", c2:"#151515"},
+  {id:"azul",            nome:"Azul",                    c1:"#1565c0"},
+  {id:"roxa",            nome:"Roxa",                    c1:"#6a1b9a"},
+  {id:"marrom",          nome:"Marrom",                  c1:"#5d4037"},
+  {id:"preta",           nome:"Preta",                   c1:"#151515", tip:"#c62828"},
+  {id:"coral",           nome:"Coral (Vermelha e Preta)",c1:"#c62828", c2:"#151515", tip:"#c62828"},
+  {id:"vermelha-branca", nome:"Vermelha e Branca",       c1:"#c62828", c2:"#f4f4f4", tip:"#c62828"},
+  {id:"vermelha",        nome:"Vermelha",                c1:"#c62828", tip:"#c62828"}
+];
+const FMAP = Object.fromEntries(FAIXAS.map(f => [f.id, f]));
+
+const CATEGORIAS = ["Galo","Pluma","Pena","Leve","Médio","Meio-Pesado","Pesado","Super-Pesado","Pesadíssimo","Absoluto"];
+const COLOCACOES = ["1º lugar","2º lugar","3º lugar","4º lugar","5º lugar","Participação","Não competiu / WO"];
+const MEDALHAS   = {"1º lugar":"ouro","2º lugar":"prata","3º lugar":"bronze"};
+
+const KEY = "jj_atletas_v1";
+const KEY_CFG = "jj_config_v1";
+const KEY_THEME = "jj_tema_v1";
+
+/* Acesso tolerante ao armazenamento local: alguns contextos (modo privado,
+   politica de site, arquivo aberto de forma restrita) bloqueiam localStorage. */
+let STORAGE_OK = true;
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ STORAGE_OK = false; return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ STORAGE_OK = false; return false; } }
+function avisoStorage(){
+  const el = document.getElementById("aviso");
+  if(!el || !el.hidden) return;
+  el.textContent = "Atenção: este navegador está bloqueando o armazenamento local — os cadastros NÃO ficarão salvos ao fechar a página. Use Exportar → Backup completo (.json) para guardar os dados.";
+  el.hidden = false;
+}
+
+/* --------------------------- Estado --------------------------- */
+let ALUNOS = [];
+let CFG = {academia:"", professor:"", endereco:""};
+let fichaAtual = null;
+
+/* --------------------------- Utilidades --------------------------- */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const uid = () => "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function fmtData(iso){
+  if(!iso) return "—";
+  const p = String(iso).split("-");
+  if(p.length !== 3) return iso;
+  return p[2] + "/" + p[1] + "/" + p[0];
+}
+function fmtDataCurta(iso){
+  if(!iso) return "—";
+  const p = String(iso).split("-");
+  return p.length === 3 ? (p[2] + "/" + p[1] + "/" + p[0].slice(2)) : iso;
+}
+function difAnos(iso){
+  if(!iso) return null;
+  const d = new Date(iso + "T00:00:00"); if(isNaN(d)) return null;
+  const h = new Date(); let m = (h.getFullYear() - d.getFullYear()) * 12 + (h.getMonth() - d.getMonth());
+  if(h.getDate() < d.getDate()) m--;
+  return m < 0 ? null : m;
+}
+function textoTempo(iso){
+  const m = difAnos(iso); if(m === null) return "—";
+  const a = Math.floor(m / 12), r = m % 12;
+  if(a === 0) return r + (r === 1 ? " mês" : " meses");
+  return a + (a === 1 ? " ano" : " anos") + (r ? " e " + r + (r === 1 ? " mês" : " meses") : "");
+}
+function idade(iso){
+  const m = difAnos(iso); return m === null ? null : Math.floor(m / 12);
+}
+function iniciais(n){
+  const p = String(n || "?").trim().split(/\s+/).filter(Boolean);
+  return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+}
+function maskTel(v){
+  const d = String(v).replace(/\D/g, "").slice(0, 11);
+  if(d.length <= 2) return d;
+  if(d.length <= 6) return "(" + d.slice(0,2) + ") " + d.slice(2);
+  if(d.length <= 10) return "(" + d.slice(0,2) + ") " + d.slice(2,6) + "-" + d.slice(6);
+  return "(" + d.slice(0,2) + ") " + d.slice(2,7) + "-" + d.slice(7);
+}
+function hoje(){ return new Date().toISOString().slice(0, 10); }
+function toast(msg){
+  const t = $("#toast"); $(".t", t).textContent = msg;
+  t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2600);
+}
+function nGraus(g){ return (g || []).filter(Boolean).length; }
+function grausOrdenados(g){ return (g || []).filter(Boolean).slice().sort(); }
+
+/* --------------------------- Persistência --------------------------- */
+function carregar(){
+  try{ ALUNOS = JSON.parse(lsGet(KEY) || "[]"); }catch(e){ ALUNOS = []; }
+  if(!Array.isArray(ALUNOS)) ALUNOS = [];
+  ALUNOS.forEach(normalizar);
+  try{ CFG = Object.assign(CFG, JSON.parse(lsGet(KEY_CFG) || "{}")); }catch(e){}
+}
+function salvar(){
+  if(!lsSet(KEY, JSON.stringify(ALUNOS))) avisoStorage();
+  agendarSync();
+}
+function normalizar(a){
+  a.id = a.id || uid();
+  a.graus = Array.isArray(a.graus) ? a.graus.slice(0,4) : ["","","",""];
+  while(a.graus.length < 4) a.graus.push("");
+  a.historico = Array.isArray(a.historico) ? a.historico : [];
+  a.historico.forEach(h => {
+    h.graus = Array.isArray(h.graus) ? h.graus.slice(0,4) : ["","","",""];
+    while(h.graus.length < 4) h.graus.push("");
+  });
+  a.campeonatos = Array.isArray(a.campeonatos) ? a.campeonatos : [];
+  a.cbjj = !!a.cbjj;
+  return a;
+}
+
+/* --------------------------- Faixa (visual) --------------------------- */
+function bgFaixa(f){
+  if(!f) return "#ccc";
+  return f.c2 ? "linear-gradient(to bottom," + f.c1 + " 50%," + f.c2 + " 50%)" : f.c1;
+}
+function beltHTML(faixaId, graus){
+  const f = FMAP[faixaId];
+  if(!f) return '<span style="color:var(--faint)">—</span>';
+  const n = typeof graus === "number" ? graus : nGraus(graus);
+  const tip = f.tip || "#151515";
+  let s = "";
+  for(let i = 0; i < n; i++) s += "<i></i>";
+  return '<span class="belt" title="' + esc(f.nome) + (n ? " — " + n + "º grau" : "") + '">' +
+         '<span class="belt-body" style="background:' + bgFaixa(f) + '"></span>' +
+         '<span class="belt-tip" style="background:' + tip + '">' + s + "</span></span>";
+}
+function beltHTMLPrint(faixaId, graus){
+  const f = FMAP[faixaId]; if(!f) return "";
+  const n = typeof graus === "number" ? graus : nGraus(graus);
+  const tip = f.tip || "#151515";
+  let s = ""; for(let i = 0; i < n; i++) s += "<i></i>";
+  return '<span class="pr-belt"><span class="b" style="background:' + bgFaixa(f) + '"></span>' +
+         '<span class="t" style="background:' + tip + '">' + s + "</span></span>";
+}
+function nomeFaixa(id){ return FMAP[id] ? FMAP[id].nome : "—"; }
+function faixaTexto(a){
+  const n = nGraus(a.graus);
+  return nomeFaixa(a.faixa) + (n ? " — " + n + "º grau" : "");
+}
+
+/* --------------------------- Selects --------------------------- */
+function preencherSelects(){
+  const opsFaixa = FAIXAS.map(f => '<option value="' + f.id + '">' + esc(f.nome) + "</option>").join("");
+  $("#f-faixa-atual").innerHTML = '<option value="">— selecione —</option>' + opsFaixa;
+  $("#p-faixa").innerHTML = opsFaixa;
+  $("#f-faixa").innerHTML = '<option value="">Todas as faixas</option>' + opsFaixa;
+  $("#f-cat").innerHTML = '<option value="">— selecione —</option>' +
+    CATEGORIAS.map(c => '<option value="' + esc(c) + '">' + esc(c) + "</option>").join("");
+}
+
+/* ==================================================================
+   LISTA
+   ================================================================== */
+function filtrados(){
+  const q = $("#q").value.trim().toLowerCase();
+  const ff = $("#f-faixa").value;
+  const fc = $("#filtro-cbjj").value;
+  return ALUNOS.filter(a => {
+    if(ff && a.faixa !== ff) return false;
+    if(fc === "1" && !a.cbjj) return false;
+    if(fc === "0" && a.cbjj) return false;
+    if(!q) return true;
+    const alvo = [a.nome, a.telefone, a.pai, a.mae, a.obs, a.categoria,
+                  (a.campeonatos || []).map(c => c.evento).join(" ")].join(" ").toLowerCase();
+    return alvo.includes(q);
+  }).sort((x, y) => String(x.nome || "").localeCompare(String(y.nome || ""), "pt-BR"));
+}
+
+function medalhas(a){
+  const m = {ouro:0, prata:0, bronze:0};
+  (a.campeonatos || []).forEach(c => { const k = MEDALHAS[c.colocacao]; if(k) m[k]++; });
+  return m;
+}
+
+function renderStats(){
+  const total = ALUNOS.length;
+  const fil = ALUNOS.filter(a => a.cbjj).length;
+  let ouro = 0, camp = 0;
+  ALUNOS.forEach(a => { camp += (a.campeonatos || []).length; ouro += medalhas(a).ouro; });
+  const pretas = ALUNOS.filter(a => a.faixa === "preta" || a.faixa === "coral" || a.faixa === "vermelha" || a.faixa === "vermelha-branca").length;
+  const cards = [
+    ["Alunos cadastrados", total],
+    ["Filiados à CBJJ", fil + (total ? '  <small style="font-size:13px;color:var(--muted)">/ ' + total + "</small>" : "")],
+    ["Faixas-pretas", pretas],
+    ["Participações em eventos", camp],
+    ["Títulos (1º lugar)", ouro]
+  ];
+  $("#stats").innerHTML = cards.map(c =>
+    '<div class="stat"><b>' + c[1] + "</b><span>" + c[0] + "</span></div>").join("");
+}
+
+function renderLista(){
+  renderStats();
+  const lista = filtrados();
+  const box = $("#lista-card");
+  if(!lista.length){
+    box.innerHTML = '<div class="empty"><h3>' +
+      (ALUNOS.length ? "Nenhum aluno corresponde ao filtro" : "Nenhum aluno cadastrado ainda") + "</h3><p>" +
+      (ALUNOS.length ? "Ajuste a busca ou os filtros acima."
+                     : 'Clique em <b>Novo aluno</b> para começar, ou importe um backup <b>.json</b>.') + "</p></div>";
+    return;
+  }
+  const linhas = lista.map(a => {
+    const m = medalhas(a);
+    const med = (m.ouro || m.prata || m.bronze)
+      ? '<span class="badge badge-medal" title="Ouro / Prata / Bronze">🥇' + m.ouro + " 🥈" + m.prata + " 🥉" + m.bronze + "</span>"
+      : '<span style="color:var(--faint);font-size:13px">—</span>';
+    const n = nGraus(a.graus);
+    return '<tr data-id="' + a.id + '">' +
+      '<td class="nome-cell">' + esc(a.nome || "(sem nome)") +
+        (a.telefone ? "<small>" + esc(a.telefone) + "</small>" : "") + "</td>" +
+      '<td><div class="belt-wrap">' + beltHTML(a.faixa, a.graus) +
+        "<span>" + esc(nomeFaixa(a.faixa)) + (n ? ' <b class="grau-badge">' + n + "º grau</b>" : "") + "</span></div></td>" +
+      '<td class="col-sec">' + (a.categoria ? esc(a.categoria) : '<span style="color:var(--faint)">—</span>') +
+        (a.pesoKg ? ' <small style="color:var(--muted)">' + esc(a.pesoKg) + " kg</small>" : "") + "</td>" +
+      "<td>" + (a.cbjj ? '<span class="badge badge-ok">FILIADO</span>' : '<span class="badge badge-no">NÃO FILIADO</span>') + "</td>" +
+      '<td class="col-sec" style="white-space:nowrap">' + ((a.campeonatos || []).length || 0) + " &nbsp; " + med + "</td>" +
+      '<td class="col-sec" style="color:var(--muted);white-space:nowrap">' + textoTempo(a.inicio) + "</td>" +
+      '<td><div class="acoes">' +
+        '<button class="btn btn-sm btn-ghost" data-act="pdf" title="Ficha em PDF"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></button>' +
+        '<button class="btn btn-sm btn-ghost" data-act="edit" title="Editar"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>' +
+        '<button class="btn btn-sm btn-danger" data-act="del" title="Excluir"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>' +
+      "</div></td></tr>";
+  }).join("");
+
+  box.innerHTML = "<table><thead><tr>" +
+    "<th>Aluno</th><th>Faixa / graus</th><th class=\"col-sec\">Categoria</th><th>CBJJ</th>" +
+    "<th class=\"col-sec\">Campeonatos</th><th class=\"col-sec\">Tempo de prática</th><th></th>" +
+    "</tr></thead><tbody>" + linhas + "</tbody></table>";
+}
+
+/* ==================================================================
+   FICHA
+   ================================================================== */
+function eventosTimeline(a){
+  const ev = [];
+  if(a.inicio) ev.push({d:a.inicio, k:"inicio", t:"Iniciou no Jiu-Jitsu"});
+  (a.historico || []).forEach(h => {
+    if(h.data) ev.push({d:h.data, k:"faixa", t:"Recebeu a faixa " + nomeFaixa(h.faixa)});
+    grausOrdenados(h.graus).forEach((g, i) =>
+      ev.push({d:g, k:"grau", t:(i + 1) + "º grau na faixa " + nomeFaixa(h.faixa)}));
+  });
+  if(a.faixa && a.dataGrad) ev.push({d:a.dataGrad, k:"faixa", t:"Recebeu a faixa " + nomeFaixa(a.faixa) + " (atual)"});
+  grausOrdenados(a.graus).forEach((g, i) =>
+    ev.push({d:g, k:"grau", t:(i + 1) + "º grau na faixa " + nomeFaixa(a.faixa)}));
+  (a.campeonatos || []).forEach(c => {
+    if(c.evento || c.data) ev.push({d:c.data || "", k:"camp",
+      t:(c.evento || "Campeonato") + (c.colocacao ? " — " + c.colocacao : "") + (c.categoria ? " (" + c.categoria + ")" : "")});
+  });
+  return ev.sort((x, y) => String(y.d).localeCompare(String(x.d)));
+}
+
+function abrirFicha(id){
+  const a = ALUNOS.find(x => x.id === id); if(!a) return;
+  fichaAtual = id;
+  const m = medalhas(a);
+  const n = nGraus(a.graus);
+  const id_ = idade(a.nascimento);
+
+  const grausHTML = a.graus.map((g, i) =>
+    '<div class="pr-f" style="border:0;padding:2px 0"><b style="min-width:70px">' + (i + 1) + "º grau</b><span style=\"" +
+    (g ? "" : "color:var(--faint);font-weight:400") + '">' + (g ? fmtData(g) : "não recebido") + "</span></div>").join("");
+
+  const hist = (a.historico || []).slice().sort((x, y) => String(y.data).localeCompare(String(x.data)));
+  const histHTML = hist.length
+    ? '<div class="tw"><table><thead><tr><th>Faixa</th><th>Recebida em</th><th>Graus (datas)</th></tr></thead><tbody>' +
+      hist.map(h => "<tr><td><div class=\"belt-wrap\">" + beltHTML(h.faixa, h.graus) + "<span>" + esc(nomeFaixa(h.faixa)) + "</span></div></td>" +
+        "<td>" + fmtData(h.data) + "</td><td>" +
+        (nGraus(h.graus) ? grausOrdenados(h.graus).map((g, i) => (i + 1) + "º: " + fmtDataCurta(g)).join(" · ") : "—") +
+        "</td></tr>").join("") + "</tbody></table></div>"
+    : '<div class="rep-empty" style="padding:16px">Nenhuma faixa anterior registrada.</div>';
+
+  const camps = (a.campeonatos || []).slice().sort((x, y) => String(y.data).localeCompare(String(x.data)));
+  const campHTML = camps.length
+    ? '<div class="tw"><table><thead><tr><th>Evento</th><th>Data</th><th>Colocação</th><th>Categoria</th></tr></thead><tbody>' +
+      camps.map(c => "<tr><td>" + esc(c.evento || "—") + "</td><td style=\"white-space:nowrap\">" + fmtData(c.data) + "</td><td>" +
+        (MEDALHAS[c.colocacao] ? '<span class="badge badge-medal">' + esc(c.colocacao) + "</span>" : esc(c.colocacao || "—")) +
+        "</td><td>" + esc([c.categoria, c.modalidade].filter(Boolean).join(" · ") || "—") + "</td></tr>").join("") + "</tbody></table></div>"
+    : '<div class="rep-empty" style="padding:16px">Nenhum campeonato registrado.</div>';
+
+  const tl = eventosTimeline(a);
+  const tlHTML = tl.length
+    ? '<div class="timeline">' + tl.map(e =>
+        '<div class="tl-item" data-k="' + e.k + '"><div class="tl-date">' + (e.d ? fmtData(e.d) : "sem data") +
+        '</div><div class="tl-txt">' + esc(e.t) + "</div></div>").join("") + "</div>"
+    : '<div class="rep-empty">Sem eventos registrados.</div>';
+
+  $("#view-ficha").innerHTML =
+    '<button class="btn btn-sm btn-ghost" id="voltar" style="margin-bottom:14px">' +
+      '<svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Voltar para a lista</button>' +
+
+    '<div class="ficha-head">' +
+      '<div class="avatar">' + esc(iniciais(a.nome)) + "</div>" +
+      "<div style=\"flex:1 1 260px;min-width:0\"><h2>" + esc(a.nome || "(sem nome)") + "</h2>" +
+        '<div class="meta">' + esc(faixaTexto(a)) +
+          (a.categoria ? " · " + esc(a.categoria) : "") +
+          (id_ !== null ? " · " + id_ + " anos" : "") +
+          (a.inicio ? " · " + textoTempo(a.inicio) + " de prática" : "") + "</div>" +
+        '<div style="margin-top:9px;display:flex;gap:7px;flex-wrap:wrap;align-items:center">' +
+          beltHTML(a.faixa, a.graus) +
+          (a.cbjj ? '<span class="badge badge-ok">CBJJ: FILIADO</span>' : '<span class="badge badge-no">CBJJ: NÃO FILIADO</span>') +
+          (m.ouro ? '<span class="badge badge-medal">🥇 ' + m.ouro + "</span>" : "") +
+          (m.prata ? '<span class="badge badge-medal">🥈 ' + m.prata + "</span>" : "") +
+          (m.bronze ? '<span class="badge badge-medal">🥉 ' + m.bronze + "</span>" : "") +
+        "</div>" +
+      "</div>" +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button class="btn" id="fx-grau"' + (n >= 4 ? " disabled title=\"A faixa já possui os 4 graus\"" : "") + '>+ Grau</button>' +
+        '<button class="btn" id="fx-prom">Promover faixa</button>' +
+        '<button class="btn" id="fx-edit">Editar</button>' +
+        '<button class="btn btn-primary" id="fx-pdf">' +
+          '<svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg> Gerar PDF</button>' +
+      "</div>" +
+    "</div>" +
+
+    '<div class="grid-2">' +
+      '<div class="panel"><div class="panel-h"><h3>Dados pessoais</h3></div><div class="panel-b"><dl class="dl">' +
+        "<dt>Nome completo</dt><dd>" + esc(a.nome || "—") + "</dd>" +
+        "<dt>Filiação — Pai</dt><dd>" + esc(a.pai || "—") + "</dd>" +
+        "<dt>Filiação — Mãe</dt><dd>" + esc(a.mae || "—") + "</dd>" +
+        "<dt>Telefone</dt><dd>" + esc(a.telefone || "—") + "</dd>" +
+        "<dt>Nascimento</dt><dd>" + fmtData(a.nascimento) + (id_ !== null ? " (" + id_ + " anos)" : "") + "</dd>" +
+        "<dt>Observações</dt><dd>" + esc(a.obs || "—") + "</dd>" +
+      "</dl></div></div>" +
+
+      '<div class="panel"><div class="panel-h"><h3>Situação atual</h3></div><div class="panel-b"><dl class="dl">' +
+        "<dt>Início no Jiu-Jitsu</dt><dd>" + fmtData(a.inicio) + (a.inicio ? ' <small style="color:var(--muted)">(' + textoTempo(a.inicio) + ")</small>" : "") + "</dd>" +
+        "<dt>Faixa atual</dt><dd>" + esc(nomeFaixa(a.faixa)) + "</dd>" +
+        "<dt>Última graduação</dt><dd>" + fmtData(a.dataGrad) + (a.dataGrad ? ' <small style="color:var(--muted)">(há ' + textoTempo(a.dataGrad) + ")</small>" : "") + "</dd>" +
+        "<dt>Graus na faixa</dt><dd>" + n + " de 4</dd>" +
+        "<dt>Categoria de peso</dt><dd>" + esc(a.categoria || "—") + (a.pesoKg ? " · " + esc(a.pesoKg) + " kg" : "") + "</dd>" +
+        "<dt>CBJJ</dt><dd>" + (a.cbjj ? "FILIADO" + (a.cbjjId ? " · reg. " + esc(a.cbjjId) : "") : "NÃO FILIADO") + "</dd>" +
+      "</dl>" +
+      '<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">' +
+        '<div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px">DATAS DOS GRAUS DA FAIXA ATUAL</div>' +
+        grausHTML + "</div></div></div>" +
+    "</div>" +
+
+    '<div class="panel"><div class="panel-h"><h3>Histórico de graduações</h3></div>' + histHTML + "</div>" +
+    '<div class="panel"><div class="panel-h"><h3>Campeonatos — ' + camps.length + ' participação(ões)</h3></div>' + campHTML + "</div>" +
+    '<div class="panel"><div class="panel-h"><h3>Linha do tempo do atleta</h3></div><div class="panel-b">' + tlHTML + "</div></div>";
+
+  $("#view-lista").hidden = true;
+  $("#view-ficha").hidden = false;
+  window.scrollTo(0, 0);
+
+  $("#voltar").onclick = fecharFicha;
+  $("#fx-edit").onclick = () => abrirForm(id);
+  $("#fx-pdf").onclick  = () => gerarPDF([a], "ficha");
+  $("#fx-prom").onclick = () => abrirPromocao(id);
+  const bg = $("#fx-grau"); if(bg && !bg.disabled) bg.onclick = () => abrirGrau(id);
+}
+function fecharFicha(){
+  fichaAtual = null;
+  $("#view-ficha").hidden = true;
+  $("#view-lista").hidden = false;
+  renderLista();
+}
+
+/* ==================================================================
+   FORMULÁRIO
+   ================================================================== */
+function linhaCamp(c){
+  c = c || {};
+  const div = document.createElement("div");
+  div.className = "rep-row rep-camp";
+  div.innerHTML =
+    '<div class="f"><label>Nome do evento</label><input data-k="evento" placeholder="Ex.: Copa Brasil de Jiu-Jitsu 2025" value="' + esc(c.evento) + '"></div>' +
+    '<div class="f"><label>Data</label><input data-k="data" type="date" value="' + esc(c.data) + '"></div>' +
+    '<div class="f"><label>Colocação</label><select data-k="colocacao"><option value="">—</option>' +
+      COLOCACOES.map(o => '<option' + (c.colocacao === o ? " selected" : "") + ">" + esc(o) + "</option>").join("") + "</select></div>" +
+    '<div class="f"><label>Categoria / faixa no evento</label><input data-k="categoria" placeholder="Ex.: Adulto Azul Leve" value="' + esc(c.categoria) + '"></div>' +
+    '<button type="button" class="btn btn-icon btn-danger rep-del" title="Remover"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>';
+  $(".rep-del", div).onclick = () => { div.remove(); checarVazios(); };
+  return div;
+}
+function linhaGrad(h){
+  h = h || {};
+  const g = Array.isArray(h.graus) ? h.graus : ["","","",""];
+  const div = document.createElement("div");
+  div.className = "rep-row rep-grad";
+  div.innerHTML =
+    '<div class="f"><label>Faixa</label><select data-k="faixa">' +
+      FAIXAS.map(f => '<option value="' + f.id + '"' + (h.faixa === f.id ? " selected" : "") + ">" + esc(f.nome) + "</option>").join("") + "</select></div>" +
+    '<div class="f"><label>Recebida em</label><input data-k="data" type="date" value="' + esc(h.data) + '"></div>' +
+    '<div class="f"><label>Datas dos graus (1º ao 4º)</label><div class="graus-mini">' +
+      [0,1,2,3].map(i => '<input data-g="' + i + '" type="date" title="' + (i+1) + 'º grau" value="' + esc(g[i] || "") + '">').join("") + "</div></div>" +
+    '<button type="button" class="btn btn-icon btn-danger rep-del" title="Remover"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>';
+  $(".rep-del", div).onclick = () => { div.remove(); checarVazios(); };
+  return div;
+}
+function checarVazios(){
+  [["#rep-camp","Nenhum campeonato adicionado."], ["#rep-grad","Nenhuma faixa anterior adicionada."]].forEach(p => {
+    const box = $(p[0]);
+    const vazio = $(".rep-empty", box);
+    const temLinha = $(".rep-row", box);
+    if(!temLinha && !vazio){
+      const d = document.createElement("div"); d.className = "rep-empty"; d.textContent = p[1]; box.appendChild(d);
+    } else if(temLinha && vazio){ vazio.remove(); }
+  });
+}
+
+function abrirForm(id){
+  const a = id ? ALUNOS.find(x => x.id === id) : null;
+  $("#dlg-title").textContent = a ? "Editar aluno" : "Novo aluno";
+  $("#f-id").value  = a ? a.id : "";
+  $("#f-nome").value = a ? (a.nome || "") : "";
+  $("#f-tel").value  = a ? (a.telefone || "") : "";
+  $("#f-pai").value  = a ? (a.pai || "") : "";
+  $("#f-mae").value  = a ? (a.mae || "") : "";
+  $("#f-nasc").value = a ? (a.nascimento || "") : "";
+  $("#f-obs").value  = a ? (a.obs || "") : "";
+  $("#f-inicio").value = a ? (a.inicio || "") : "";
+  $("#f-faixa-atual").value = a ? (a.faixa || "") : "branca";
+  $("#f-dt-grad").value = a ? (a.dataGrad || "") : "";
+  [1,2,3,4].forEach(i => { $("#f-g" + i).value = a ? (a.graus[i-1] || "") : ""; });
+  $("#f-cat").value = a ? (a.categoria || "") : "";
+  $("#f-peso-kg").value = a ? (a.pesoKg || "") : "";
+  $("#f-cbjj").checked = a ? !!a.cbjj : false;
+  $("#f-cbjj-id").value = a ? (a.cbjjId || "") : "";
+  syncCbjj();
+
+  const rc = $("#rep-camp"); rc.innerHTML = "";
+  (a && a.campeonatos || []).forEach(c => rc.appendChild(linhaCamp(c)));
+  const rg = $("#rep-grad"); rg.innerHTML = "";
+  (a && a.historico || []).forEach(h => rg.appendChild(linhaGrad(h)));
+  checarVazios();
+
+  $("#dlg-aluno").showModal();
+  setTimeout(() => $("#f-nome").focus(), 60);
+}
+
+function syncCbjj(){
+  const on = $("#f-cbjj").checked;
+  $("#f-cbjj-lbl").textContent = on ? "FILIADO" : "NÃO FILIADO";
+  $("#f-cbjj-lbl").style.color = on ? "var(--ok)" : "var(--muted)";
+  $("#wrap-cbjj-id").hidden = !on;
+}
+
+function coletarForm(){
+  const camps = $$("#rep-camp .rep-row").map(r => ({
+    evento: $('[data-k="evento"]', r).value.trim(),
+    data: $('[data-k="data"]', r).value,
+    colocacao: $('[data-k="colocacao"]', r).value,
+    categoria: $('[data-k="categoria"]', r).value.trim()
+  })).filter(c => c.evento || c.data || c.colocacao);
+
+  const hist = $$("#rep-grad .rep-row").map(r => ({
+    faixa: $('[data-k="faixa"]', r).value,
+    data: $('[data-k="data"]', r).value,
+    graus: [0,1,2,3].map(i => $('[data-g="' + i + '"]', r).value)
+  })).filter(h => h.faixa && (h.data || nGraus(h.graus)));
+
+  return {
+    id: $("#f-id").value || uid(),
+    nome: $("#f-nome").value.trim(),
+    telefone: $("#f-tel").value.trim(),
+    pai: $("#f-pai").value.trim(),
+    mae: $("#f-mae").value.trim(),
+    nascimento: $("#f-nasc").value,
+    obs: $("#f-obs").value.trim(),
+    inicio: $("#f-inicio").value,
+    faixa: $("#f-faixa-atual").value,
+    dataGrad: $("#f-dt-grad").value,
+    graus: [1,2,3,4].map(i => $("#f-g" + i).value),
+    categoria: $("#f-cat").value,
+    pesoKg: $("#f-peso-kg").value,
+    cbjj: $("#f-cbjj").checked,
+    cbjjId: $("#f-cbjj-id").value.trim(),
+    historico: hist,
+    campeonatos: camps,
+    atualizadoEm: new Date().toISOString()
+  };
+}
+
+/* ==================================================================
+   PROMOÇÃO / GRAU
+   ================================================================== */
+function abrirPromocao(id){
+  const a = ALUNOS.find(x => x.id === id); if(!a) return;
+  const i = FAIXAS.findIndex(f => f.id === a.faixa);
+  $("#p-faixa").value = FAIXAS[Math.min(i + 1, FAIXAS.length - 1)].id;
+  $("#p-data").value = hoje();
+  $("#dlg-prom").dataset.id = id;
+  $("#dlg-prom").showModal();
+}
+function abrirGrau(id){
+  const a = ALUNOS.find(x => x.id === id); if(!a) return;
+  const n = nGraus(a.graus);
+  if(n >= 4){ toast("Esta faixa já possui os 4 graus."); return; }
+  $("#grau-info").textContent = "Registrando o " + (n + 1) + "º grau na faixa " + nomeFaixa(a.faixa) + ".";
+  $("#g-data").value = hoje();
+  $("#dlg-grau").dataset.id = id;
+  $("#dlg-grau").showModal();
+}
+
+/* ==================================================================
+   EXPORTAÇÃO
+   ================================================================== */
+function baixar(nome, conteudo, tipo){
+  const blob = new Blob([conteudo], {type: tipo});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+function carimbo(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
+}
+function exportarJSON(){
+  const pacote = {app:"cadastro-jiujitsu", versao:1, exportadoEm:new Date().toISOString(), config:CFG, alunos:ALUNOS};
+  baixar("backup-jiujitsu_" + carimbo() + ".json", JSON.stringify(pacote, null, 2), "application/json;charset=utf-8");
+  toast("Backup .json gerado.");
+}
+function csvCell(v){
+  const s = String(v == null ? "" : v);
+  return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function exportarCSV(){
+  const cab = ["Nome completo","Filiacao - Pai","Filiacao - Mae","Telefone","Data de nascimento","Inicio no Jiu-Jitsu",
+    "Tempo de pratica","Faixa atual","Data da ultima graduacao","Graus (qtd)","1o grau","2o grau","3o grau","4o grau",
+    "Categoria de peso","Peso (kg)","CBJJ","Registro CBJJ","Campeonatos (qtd)","Ouro","Prata","Bronze","Observacoes"];
+  const linhas = filtrados().map(a => {
+    const m = medalhas(a);
+    return [a.nome, a.pai, a.mae, a.telefone, fmtData(a.nascimento), fmtData(a.inicio), textoTempo(a.inicio),
+      nomeFaixa(a.faixa), fmtData(a.dataGrad), nGraus(a.graus),
+      fmtData(a.graus[0]), fmtData(a.graus[1]), fmtData(a.graus[2]), fmtData(a.graus[3]),
+      a.categoria, a.pesoKg, a.cbjj ? "FILIADO" : "NAO FILIADO", a.cbjjId,
+      (a.campeonatos || []).length, m.ouro, m.prata, m.bronze, a.obs].map(csvCell).join(";");
+  });
+  baixar("alunos-jiujitsu_" + carimbo() + ".csv", "﻿" + [cab.join(";")].concat(linhas).join("\r\n"), "text/csv;charset=utf-8");
+  toast("Planilha .csv gerada.");
+}
+function exportarCSVCamp(){
+  const cab = ["Aluno","Faixa atual","Evento","Data","Colocacao","Categoria no evento"];
+  const linhas = [];
+  filtrados().forEach(a => (a.campeonatos || []).forEach(c =>
+    linhas.push([a.nome, nomeFaixa(a.faixa), c.evento, fmtData(c.data), c.colocacao, c.categoria].map(csvCell).join(";"))));
+  if(!linhas.length){ toast("Nenhum campeonato registrado nos alunos filtrados."); return; }
+  baixar("campeonatos-jiujitsu_" + carimbo() + ".csv", "﻿" + [cab.join(";")].concat(linhas).join("\r\n"), "text/csv;charset=utf-8");
+  toast("Planilha de campeonatos gerada.");
+}
+function importarJSON(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    let dados;
+    try{ dados = JSON.parse(fr.result); }
+    catch(e){ alert("Arquivo inválido: não é um JSON válido."); return; }
+    const lista = Array.isArray(dados) ? dados : (dados && Array.isArray(dados.alunos) ? dados.alunos : null);
+    if(!lista){ alert("Arquivo inválido: não contém uma lista de alunos."); return; }
+    const modo = ALUNOS.length
+      ? confirm("Foram encontrados " + lista.length + " aluno(s) no arquivo.\n\nOK = MESCLAR com os " + ALUNOS.length + " já cadastrados.\nCancelar = SUBSTITUIR tudo pelo arquivo.")
+      : true;
+    if(modo){
+      const idx = new Map(ALUNOS.map(a => [a.id, a]));
+      lista.forEach(x => { normalizar(x); if(idx.has(x.id)) Object.assign(idx.get(x.id), x); else ALUNOS.push(x); });
+    } else {
+      ALUNOS = lista.map(normalizar);
+    }
+    if(dados && dados.config) { CFG = Object.assign(CFG, dados.config); lsSet(KEY_CFG, JSON.stringify(CFG)); aplicarCfg(); }
+    salvar(); renderLista();
+    toast(lista.length + " aluno(s) importado(s).");
+  };
+  fr.readAsText(file, "utf-8");
+}
+
+/* ==================================================================
+   RELATÓRIOS EM PDF (via impressão do navegador)
+   ================================================================== */
+function cabecalhoPDF(titulo, sub){
+  const ac = CFG.academia || "Academia de Jiu-Jitsu";
+  const info = [CFG.professor ? "Prof. " + CFG.professor : "", CFG.endereco].filter(Boolean).join(" · ");
+  return '<div class="pr-head"><div class="pr-logo"><i></i></div>' +
+    "<div><h1>" + esc(ac) + '</h1><div class="sub">' + esc(titulo) + (sub ? " — " + esc(sub) : "") +
+    (info ? "<br>" + esc(info) : "") + "</div></div>" +
+    '<div class="right">Emitido em<br><b>' + fmtData(hoje()) + "</b></div></div>";
+}
+function rodapePDF(txt){
+  return '<div class="pr-foot"><span>' + esc(CFG.academia || "Academia de Jiu-Jitsu") +
+    " — controle de atletas</span><span>" + esc(txt || "") + "</span></div>";
+}
+function campo(rot, val, full){
+  return '<div class="pr-f' + (full ? " pr-full" : "") + '"><b>' + esc(rot) + "</b><span>" + (val || "—") + "</span></div>";
+}
+
+function fichaPDF(a){
+  const m = medalhas(a);
+  const n = nGraus(a.graus);
+  const id_ = idade(a.nascimento);
+
+  let h = cabecalhoPDF("Ficha cadastral do atleta");
+
+  h += "<h2>Dados pessoais</h2><div class=\"pr-grid\">" +
+    campo("Nome completo", esc(a.nome), true) +
+    campo("Filiação — Pai", esc(a.pai)) +
+    campo("Filiação — Mãe", esc(a.mae)) +
+    campo("Telefone", esc(a.telefone)) +
+    campo("Data de nascimento", fmtData(a.nascimento) + (id_ !== null ? " (" + id_ + " anos)" : "")) +
+    (a.obs ? campo("Observações", esc(a.obs), true) : "") + "</div>";
+
+  h += "<h2>Situação atual no Jiu-Jitsu</h2><div class=\"pr-grid\">" +
+    campo("Início no Jiu-Jitsu", fmtData(a.inicio) + (a.inicio ? " (" + textoTempo(a.inicio) + " de prática)" : "")) +
+    campo("Faixa atual", beltHTMLPrint(a.faixa, a.graus) + esc(nomeFaixa(a.faixa)) + (n ? " — " + n + "º grau" : "")) +
+    campo("Data da última graduação", fmtData(a.dataGrad)) +
+    campo("Graus conquistados", n + " de 4") +
+    campo("Categoria de peso atual", esc(a.categoria) + (a.pesoKg ? " (" + esc(a.pesoKg) + " kg)" : "")) +
+    campo("Cadastro na CBJJ", "<b>" + (a.cbjj ? "FILIADO" : "NÃO FILIADO") + "</b>" + (a.cbjj && a.cbjjId ? " — reg. " + esc(a.cbjjId) : "")) +
+    "</div>";
+
+  h += "<h2>Datas dos graus da faixa atual</h2>" +
+    "<table><thead><tr><th class=\"center\">1º grau</th><th class=\"center\">2º grau</th><th class=\"center\">3º grau</th><th class=\"center\">4º grau</th></tr></thead><tbody><tr>" +
+    a.graus.map(g => '<td class="center">' + (g ? fmtData(g) : "—") + "</td>").join("") + "</tr></tbody></table>";
+
+  const hist = (a.historico || []).slice().sort((x, y) => String(x.data).localeCompare(String(y.data)));
+  h += "<h2>Histórico de graduações</h2>";
+  if(hist.length){
+    h += "<table><thead><tr><th>Faixa</th><th>Recebida em</th><th class=\"center\">1º</th><th class=\"center\">2º</th><th class=\"center\">3º</th><th class=\"center\">4º</th></tr></thead><tbody>" +
+      hist.map(x => "<tr><td>" + beltHTMLPrint(x.faixa, x.graus) + esc(nomeFaixa(x.faixa)) + "</td><td>" + fmtData(x.data) + "</td>" +
+        x.graus.map(g => '<td class="center">' + (g ? fmtDataCurta(g) : "—") + "</td>").join("") + "</tr>").join("") +
+      "<tr><td><b>" + beltHTMLPrint(a.faixa, a.graus) + esc(nomeFaixa(a.faixa)) + " (atual)</b></td><td><b>" + fmtData(a.dataGrad) + "</b></td>" +
+      a.graus.map(g => '<td class="center">' + (g ? fmtDataCurta(g) : "—") + "</td>").join("") + "</tr></tbody></table>";
+  } else {
+    h += '<div class="pr-note">Somente a faixa atual (' + esc(nomeFaixa(a.faixa)) + ", recebida em " + fmtData(a.dataGrad) + ") está registrada.</div>";
+  }
+
+  const camps = (a.campeonatos || []).slice().sort((x, y) => String(x.data).localeCompare(String(y.data)));
+  h += "<h2>Campeonatos — histórico de participações</h2>";
+  if(camps.length){
+    h += "<table><thead><tr><th style=\"width:42%\">Evento</th><th>Data</th><th>Colocação</th><th>Categoria</th></tr></thead><tbody>" +
+      camps.map(c => "<tr><td>" + esc(c.evento || "—") + "</td><td>" + fmtData(c.data) + "</td><td>" + esc(c.colocacao || "—") + "</td><td>" + esc(c.categoria || "—") + "</td></tr>").join("") +
+      "</tbody></table>" +
+      '<div class="pr-note"><b>Resumo:</b> ' + camps.length + " participação(ões) · " +
+        m.ouro + " ouro · " + m.prata + " prata · " + m.bronze + " bronze.</div>";
+  } else {
+    h += '<div class="pr-note">Nenhum campeonato registrado.</div>';
+  }
+
+  h += '<div class="pr-sign"><div>Assinatura do aluno / responsável</div><div>' +
+    esc(CFG.professor ? "Prof. " + CFG.professor : "Professor responsável") + "</div></div>";
+  h += rodapePDF("Ficha de " + (a.nome || ""));
+  return '<div class="pr">' + h + "</div>";
+}
+
+function relatorioGeralPDF(lista){
+  let tot = {ouro:0, prata:0, bronze:0, camp:0, fil:0};
+  lista.forEach(a => { const m = medalhas(a); tot.ouro += m.ouro; tot.prata += m.prata; tot.bronze += m.bronze;
+    tot.camp += (a.campeonatos || []).length; if(a.cbjj) tot.fil++; });
+
+  const porFaixa = {};
+  lista.forEach(a => { porFaixa[a.faixa] = (porFaixa[a.faixa] || 0) + 1; });
+  const distr = FAIXAS.filter(f => porFaixa[f.id]).map(f => nomeFaixa(f.id) + ": " + porFaixa[f.id]).join(" · ");
+
+  let h = cabecalhoPDF("Relatório geral de alunos", lista.length + " atleta(s)");
+  h += "<h2>Resumo</h2><div class=\"pr-grid\">" +
+    campo("Total de alunos", String(lista.length)) +
+    campo("Filiados à CBJJ", tot.fil + " de " + lista.length) +
+    campo("Participações em campeonatos", String(tot.camp)) +
+    campo("Medalhas", tot.ouro + " ouro · " + tot.prata + " prata · " + tot.bronze + " bronze") +
+    campo("Distribuição por faixa", esc(distr || "—"), true) + "</div>";
+
+  h += "<h2>Relação de alunos</h2><table><thead><tr>" +
+    "<th style=\"width:26%\">Nome</th><th>Telefone</th><th>Faixa / graus</th><th>Últ. graduação</th><th>Categoria</th><th>CBJJ</th><th class=\"center\">Camp.</th><th class=\"center\">🥇🥈🥉</th>" +
+    "</tr></thead><tbody>" +
+    lista.map(a => { const m = medalhas(a); const n = nGraus(a.graus);
+      return "<tr><td>" + esc(a.nome || "—") + "</td><td>" + esc(a.telefone || "—") + "</td>" +
+        "<td>" + beltHTMLPrint(a.faixa, a.graus) + esc(nomeFaixa(a.faixa)) + (n ? " " + n + "º" : "") + "</td>" +
+        "<td>" + fmtDataCurta(a.dataGrad) + "</td><td>" + esc(a.categoria || "—") + "</td>" +
+        "<td>" + (a.cbjj ? "FILIADO" : "NÃO FILIADO") + "</td>" +
+        '<td class="center">' + (a.campeonatos || []).length + "</td>" +
+        '<td class="center">' + m.ouro + "/" + m.prata + "/" + m.bronze + "</td></tr>";
+    }).join("") + "</tbody></table>";
+
+  const todos = [];
+  lista.forEach(a => (a.campeonatos || []).forEach(c => todos.push({a:a, c:c})));
+  todos.sort((x, y) => String(y.c.data).localeCompare(String(x.c.data)));
+  if(todos.length){
+    h += "<h2>Campeonatos — todos os registros</h2><table><thead><tr><th style=\"width:28%\">Evento</th><th>Data</th><th style=\"width:26%\">Atleta</th><th>Colocação</th><th>Categoria</th></tr></thead><tbody>" +
+      todos.map(t => "<tr><td>" + esc(t.c.evento || "—") + "</td><td>" + fmtData(t.c.data) + "</td><td>" + esc(t.a.nome) +
+        "</td><td>" + esc(t.c.colocacao || "—") + "</td><td>" + esc(t.c.categoria || "—") + "</td></tr>").join("") + "</tbody></table>";
+  }
+  h += rodapePDF(lista.length + " aluno(s) no relatório");
+  return '<div class="pr">' + h + "</div>";
+}
+
+function gerarPDF(lista, modo){
+  if(!lista.length){ toast("Nenhum aluno para incluir no relatório."); return; }
+  let html, titulo;
+  if(modo === "ficha"){
+    html = lista.map((a, i) => '<div' + (i < lista.length - 1 ? ' class="pr-page"' : "") + ">" + fichaPDF(a) + "</div>").join("");
+    titulo = lista.length === 1 ? "Ficha - " + (lista[0].nome || "atleta") : "Fichas de atletas";
+  } else {
+    html = relatorioGeralPDF(lista);
+    titulo = "Relatorio geral de alunos";
+  }
+  $("#print-root").innerHTML = html;
+  const antes = document.title;
+  document.title = titulo + " - " + fmtData(hoje()).replace(/\//g, "-");
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { document.title = antes; $("#print-root").innerHTML = ""; }, 800);
+  }, 120);
+}
+
+/* ==================================================================
+   NUVEM — sincronização com Google Planilhas (via Apps Script)
+   ================================================================== */
+const KEY_NUVEM = "jj_nuvem_v1";
+let NUVEM = {url:"", token:"", planilha:"", auto:true, ultimo:"", pendente:false};
+let syncEstado = "off";
+let syncTimer = null;
+
+function carregarNuvem(){
+  try{ NUVEM = Object.assign(NUVEM, JSON.parse(lsGet(KEY_NUVEM) || "{}")); }catch(e){}
+}
+function salvarNuvem(){ lsSet(KEY_NUVEM, JSON.stringify(NUVEM)); }
+
+function setSync(estado, msg){
+  syncEstado = estado;
+  const textos = {
+    off: "Sincronização não configurada — os dados só existem neste navegador.",
+    ok: "Tudo sincronizado" + (NUVEM.ultimo ? " · último envio em " + new Date(NUVEM.ultimo).toLocaleString("pt-BR") : "") + ".",
+    pendente: "Há alterações ainda não enviadas para a planilha.",
+    enviando: "Falando com a planilha…",
+    erro: "Falha na sincronização" + (msg ? ": " + msg : "") + ". Os dados continuam salvos aqui."
+  };
+  $$(".nuvem-dot").forEach(d => { d.dataset.e = estado; });
+  const b = $("#btn-nuvem"); if(b) b.title = textos[estado] || "";
+  const m = $("#sync-msg"); if(m) m.textContent = textos[estado] || "";
+}
+
+/* Uma célula que comece com = + @ viraria fórmula na planilha. */
+function celulaSeg(v){
+  const s = (v == null) ? "" : String(v);
+  return /^[=+@]/.test(s) ? " " + s : s;
+}
+
+/* As tabelas são montadas aqui para que faixas, graus e medalhas tenham
+   uma única fonte de verdade — o Apps Script só escreve o que recebe. */
+function tabelasParaPlanilha(lista){
+  const cabA = ["Nome completo","Filiação - Pai","Filiação - Mãe","Telefone","Nascimento",
+    "Início no Jiu-Jitsu","Tempo de prática","Faixa atual","Graus","Última graduação",
+    "1º grau","2º grau","3º grau","4º grau","Categoria de peso","Peso (kg)",
+    "CBJJ","Registro CBJJ","Campeonatos","Ouro","Prata","Bronze","Observações",
+    "Atualizado em","ID","DADOS_JSON"];
+  const cabC = ["Aluno","Faixa atual","Evento","Data","Colocação","Categoria no evento"];
+  const cabG = ["Aluno","Faixa","Situação","Recebida em","1º grau","2º grau","3º grau","4º grau"];
+
+  const linA = [], linC = [], linG = [];
+  lista.forEach(a => {
+    const m = medalhas(a);
+    linA.push([a.nome, a.pai, a.mae, a.telefone, fmtData(a.nascimento),
+      fmtData(a.inicio), textoTempo(a.inicio), nomeFaixa(a.faixa), nGraus(a.graus), fmtData(a.dataGrad),
+      fmtData(a.graus[0]), fmtData(a.graus[1]), fmtData(a.graus[2]), fmtData(a.graus[3]),
+      a.categoria, a.pesoKg, a.cbjj ? "FILIADO" : "NÃO FILIADO", a.cbjjId,
+      (a.campeonatos || []).length, m.ouro, m.prata, m.bronze, a.obs,
+      a.atualizadoEm ? new Date(a.atualizadoEm).toLocaleString("pt-BR") : "",
+      a.id, JSON.stringify(a)].map(celulaSeg));
+
+    (a.campeonatos || []).forEach(c => linC.push(
+      [a.nome, nomeFaixa(a.faixa), c.evento, fmtData(c.data), c.colocacao, c.categoria].map(celulaSeg)));
+
+    (a.historico || []).forEach(x => linG.push(
+      [a.nome, nomeFaixa(x.faixa), "Anterior", fmtData(x.data),
+       fmtData(x.graus[0]), fmtData(x.graus[1]), fmtData(x.graus[2]), fmtData(x.graus[3])].map(celulaSeg)));
+    if(a.faixa) linG.push(
+      [a.nome, nomeFaixa(a.faixa), "Atual", fmtData(a.dataGrad),
+       fmtData(a.graus[0]), fmtData(a.graus[1]), fmtData(a.graus[2]), fmtData(a.graus[3])].map(celulaSeg));
+  });
+
+  return {Alunos:{cab:cabA, linhas:linA},
+          Campeonatos:{cab:cabC, linhas:linC},
+          Graduacoes:{cab:cabG, linhas:linG}};
+}
+
+/* Sem cabeçalhos customizados de propósito: o corpo sai como text/plain,
+   o que evita o preflight OPTIONS que o Apps Script não responde. */
+async function nuvemChamar(payload){
+  if(!NUVEM.url) throw new Error("informe a URL do aplicativo da Web");
+  if(!/^https:\/\/script\.google\.com\/.*\/exec$/.test(NUVEM.url.trim()))
+    throw new Error("a URL deve começar com https://script.google.com/ e terminar em /exec");
+  let r;
+  try{
+    r = await fetch(NUVEM.url.trim(), {
+      method: "POST",
+      body: JSON.stringify(Object.assign({token:NUVEM.token}, payload)),
+      redirect: "follow"
+    });
+  }catch(e){
+    throw new Error("não foi possível alcançar a planilha. Verifique a internet e se a implantação está com acesso \"Qualquer pessoa\"");
+  }
+  if(!r.ok) throw new Error("a planilha respondeu HTTP " + r.status);
+  const txt = await r.text();
+  let j;
+  try{ j = JSON.parse(txt); }
+  catch(e){ throw new Error("resposta inesperada — confira se a implantação é do tipo Aplicativo da Web com acesso \"Qualquer pessoa\""); }
+  if(!j.ok) throw new Error(j.erro || "erro no Apps Script");
+  return j;
+}
+
+async function nuvemEnviar(silencioso){
+  if(!NUVEM.url){ if(!silencioso) abrirNuvem(); return; }
+  clearTimeout(syncTimer);
+  try{
+    setSync("enviando");
+    const r = await nuvemChamar({acao:"salvar", alunos:ALUNOS, config:CFG, tabelas:tabelasParaPlanilha(ALUNOS)});
+    NUVEM.pendente = false; NUVEM.ultimo = new Date().toISOString(); salvarNuvem();
+    setSync("ok"); esconderAvisoSync();
+    if(!silencioso) toast("Planilha atualizada com " + r.alunos + " aluno(s).");
+  }catch(e){
+    setSync("erro", e.message);
+    if(silencioso) toast("Falha ao sincronizar: " + e.message);
+    else alert("Não foi possível enviar:\n\n" + e.message);
+  }
+}
+
+async function nuvemBaixar(){
+  if(!confirm("Baixar os dados da planilha?\n\nOs cadastros deste navegador serão SUBSTITUÍDOS pelo conteúdo da planilha. Se houver algo aqui que ainda não foi enviado, envie antes.")) return;
+  try{
+    setSync("enviando");
+    const r = await nuvemChamar({acao:"carregar"});
+    ALUNOS = (r.alunos || []).map(normalizar);
+    if(r.config && (r.config.academia || r.config.professor || r.config.endereco)){
+      CFG = Object.assign(CFG, r.config); lsSet(KEY_CFG, JSON.stringify(CFG)); aplicarCfg();
+    }
+    lsSet(KEY, JSON.stringify(ALUNOS));
+    NUVEM.pendente = false; NUVEM.ultimo = new Date().toISOString(); salvarNuvem();
+    setSync("ok"); esconderAvisoSync();
+    if(fichaAtual) fecharFicha(); else renderLista();
+    toast(ALUNOS.length + " aluno(s) carregado(s) da planilha.");
+  }catch(e){
+    setSync("erro", e.message);
+    alert("Não foi possível baixar:\n\n" + e.message);
+  }
+}
+
+async function nuvemTestar(){
+  try{
+    setSync("enviando");
+    await nuvemChamar({acao:"ping"});
+    setSync(NUVEM.ultimo ? "ok" : "pendente");
+    alert("Conexão bem-sucedida. A planilha respondeu corretamente.");
+  }catch(e){
+    setSync("erro", e.message);
+    alert("Conexão falhou:\n\n" + e.message);
+  }
+}
+
+function agendarSync(){
+  if(!NUVEM.url) return;
+  NUVEM.pendente = true; salvarNuvem();
+  setSync("pendente");
+  if(!NUVEM.auto) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => nuvemEnviar(true), 2500);
+}
+
+/* Aviso que aparece quando o aparelho tem alterações que a planilha não tem.
+   Nesse caso o download automático é adiado para não descartar trabalho. */
+function avisoSync(){
+  const el = $("#aviso-sync"); if(!el) return;
+  el.innerHTML = "Este aparelho tem alterações que ainda não foram enviadas para a planilha. " +
+    '<button type="button" class="btn btn-sm" id="av-enviar">Enviar agora</button>' +
+    '<button type="button" class="btn btn-sm" id="av-baixar">Descartar e baixar da planilha</button>';
+  el.hidden = false;
+  $("#av-enviar").onclick = () => nuvemEnviar(false);
+  $("#av-baixar").onclick = () => nuvemBaixar();
+}
+function esconderAvisoSync(){ const el = $("#aviso-sync"); if(el) el.hidden = true; }
+
+/* No arranque o aparelho se alinha com a planilha, que é a fonte de verdade.
+   Se a rede falhar, o que já está salvo aqui permanece intacto. */
+function iniciarSync(){
+  if(!NUVEM.url) return;
+  if(NUVEM.pendente || (!NUVEM.ultimo && ALUNOS.length)){ setSync("pendente"); avisoSync(); return; }
+  nuvemPuxarInicial();
+}
+async function nuvemPuxarInicial(){
+  try{
+    setSync("enviando");
+    const r = await nuvemChamar({acao:"carregar"});
+    ALUNOS = (r.alunos || []).map(normalizar);
+    if(r.config && (r.config.academia || r.config.professor || r.config.endereco)){
+      CFG = Object.assign(CFG, r.config); lsSet(KEY_CFG, JSON.stringify(CFG)); aplicarCfg();
+    }
+    lsSet(KEY, JSON.stringify(ALUNOS));
+    NUVEM.pendente = false; NUVEM.ultimo = new Date().toISOString(); salvarNuvem();
+    setSync("ok"); esconderAvisoSync(); renderLista();
+  }catch(e){
+    setSync("erro", e.message);
+  }
+}
+
+function abrirNuvem(){
+  $("#n-url").value = NUVEM.url || "";
+  $("#n-token").value = NUVEM.token || "";
+  $("#n-planilha").value = NUVEM.planilha || "";
+  $("#n-auto").checked = NUVEM.auto !== false;
+  setSync(syncEstado);
+  $("#dlg-nuvem").showModal();
+}
+
+function copiarTexto(txt){
+  const falhou = () => {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Código copiado."); }
+    catch(e){ toast("Não foi possível copiar — use o botão de baixar o arquivo."); }
+    ta.remove();
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(txt).then(() => toast("Código copiado."), falhou);
+  else falhou();
+}
+
+/* ==================================================================
+   CONFIG / TEMA
+   ================================================================== */
+function aplicarCfg(){
+  if(CFG.academia){
+    $("#brand-title").textContent = CFG.academia;
+    $("#brand-sub").textContent = "Cadastro de atletas de Jiu-Jitsu" + (CFG.professor ? " · Prof. " + CFG.professor : "");
+  }
+}
+function aplicarTema(){
+  const t = lsGet(KEY_THEME);
+  if(t) document.documentElement.setAttribute("data-theme", t);
+}
+
+/* ==================================================================
+   EVENTOS
+   ================================================================== */
+function init(){
+  aplicarTema();
+  preencherSelects();
+  carregar();
+  aplicarCfg();
+  carregarNuvem();
+  setSync(NUVEM.url ? (NUVEM.pendente || !NUVEM.ultimo ? "pendente" : "ok") : "off");
+  renderLista();
+  iniciarSync();
+  lsSet("jj_teste", "1");
+  if(!STORAGE_OK) avisoStorage();
+
+  // busca / filtros
+  $("#q").addEventListener("input", renderLista);
+  $("#f-faixa").addEventListener("change", renderLista);
+  $("#filtro-cbjj").addEventListener("change", renderLista);
+
+  // lista: clique na linha e nas ações
+  $("#lista-card").addEventListener("click", e => {
+    const tr = e.target.closest("tr[data-id]"); if(!tr) return;
+    const id = tr.dataset.id;
+    const btn = e.target.closest("[data-act]");
+    if(!btn){ abrirFicha(id); return; }
+    const act = btn.dataset.act;
+    if(act === "edit") abrirForm(id);
+    else if(act === "pdf"){ const a = ALUNOS.find(x => x.id === id); if(a) gerarPDF([a], "ficha"); }
+    else if(act === "del"){
+      const a = ALUNOS.find(x => x.id === id); if(!a) return;
+      if(confirm('Excluir definitivamente o aluno "' + (a.nome || "") + '"?\n\nEsta ação não pode ser desfeita. Faça um backup .json antes, se necessário.')){
+        ALUNOS = ALUNOS.filter(x => x.id !== id); salvar(); renderLista(); toast("Aluno excluído.");
+      }
+    }
+  });
+
+  // botões da toolbar
+  $("#btn-novo").onclick = () => abrirForm(null);
+  $("#btn-pdf-geral").onclick = () => gerarPDF(filtrados(), "geral");
+  $("#btn-export").onclick = () => $("#dlg-exp").showModal();
+  $("#btn-import").onclick = () => $("#file-import").click();
+  $("#file-import").onchange = e => { const f = e.target.files[0]; if(f) importarJSON(f); e.target.value = ""; };
+
+  $("#exp-json").onclick = () => { $("#dlg-exp").close(); exportarJSON(); };
+  $("#exp-csv").onclick = () => { $("#dlg-exp").close(); exportarCSV(); };
+  $("#exp-csv-camp").onclick = () => { $("#dlg-exp").close(); exportarCSVCamp(); };
+  $("#exp-pdf").onclick = () => { $("#dlg-exp").close(); gerarPDF(filtrados(), "ficha"); };
+
+  // tema
+  $("#btn-theme").onclick = () => {
+    const atual = document.documentElement.getAttribute("data-theme");
+    const escuro = atual ? atual === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const novo = escuro ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", novo);
+    lsSet(KEY_THEME, novo);
+  };
+
+  // nuvem
+  $("#btn-nuvem").onclick = abrirNuvem;
+  $("#n-enviar").onclick = () => nuvemEnviar(false);
+  $("#n-baixar").onclick = nuvemBaixar;
+  $("#n-testar").onclick = nuvemTestar;
+  $("#n-abrir").onclick = () => {
+    if(NUVEM.planilha) window.open(NUVEM.planilha, "_blank", "noopener");
+    else toast("Informe o link da planilha no campo acima.");
+  };
+  $("#n-copiar").onclick = () => copiarTexto($("#gs-code").textContent.trim());
+  $("#n-baixar-gs").onclick = () => baixar("google-apps-script.gs", $("#gs-code").textContent.trim(), "text/plain;charset=utf-8");
+  $("#form-nuvem").addEventListener("submit", () => {
+    NUVEM.url = $("#n-url").value.trim();
+    NUVEM.token = $("#n-token").value.trim();
+    NUVEM.planilha = $("#n-planilha").value.trim();
+    NUVEM.auto = $("#n-auto").checked;
+    salvarNuvem();
+    setSync(NUVEM.url ? (NUVEM.ultimo ? "ok" : "pendente") : "off");
+    toast("Configuração da nuvem salva.");
+  });
+
+  // config
+  $("#btn-config").onclick = () => {
+    $("#c-nome").value = CFG.academia || "";
+    $("#c-prof").value = CFG.professor || "";
+    $("#c-end").value  = CFG.endereco || "";
+    $("#dlg-cfg").showModal();
+  };
+  $("#form-cfg").addEventListener("submit", () => {
+    CFG = {academia:$("#c-nome").value.trim(), professor:$("#c-prof").value.trim(), endereco:$("#c-end").value.trim()};
+    lsSet(KEY_CFG, JSON.stringify(CFG));
+    aplicarCfg(); toast("Dados da academia salvos.");
+  });
+
+  // fechar dialogs
+  $$("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+
+  // formulário do aluno
+  $("#f-cbjj").addEventListener("change", syncCbjj);
+  $("#f-tel").addEventListener("input", e => { e.target.value = maskTel(e.target.value); });
+  $("#add-camp").onclick = () => { $("#rep-camp").appendChild(linhaCamp()); checarVazios(); };
+  $("#add-grad").onclick = () => { $("#rep-grad").appendChild(linhaGrad()); checarVazios(); };
+
+  $("#form-aluno").addEventListener("submit", e => {
+    const dados = coletarForm();
+    if(!dados.nome){ e.preventDefault(); toast("Informe o nome completo."); return; }
+    const i = ALUNOS.findIndex(x => x.id === dados.id);
+    if(i >= 0) ALUNOS[i] = normalizar(Object.assign(ALUNOS[i], dados));
+    else ALUNOS.push(normalizar(dados));
+    salvar();
+    if(fichaAtual === dados.id) abrirFicha(dados.id); else renderLista();
+    toast("Aluno salvo.");
+  });
+
+  // promoção de faixa
+  $("#form-prom").addEventListener("submit", () => {
+    const id = $("#dlg-prom").dataset.id;
+    const a = ALUNOS.find(x => x.id === id); if(!a) return;
+    if(a.faixa && (a.dataGrad || nGraus(a.graus))){
+      a.historico.push({faixa:a.faixa, data:a.dataGrad, graus:a.graus.slice()});
+    }
+    a.faixa = $("#p-faixa").value;
+    a.dataGrad = $("#p-data").value;
+    a.graus = ["","","",""];
+    a.atualizadoEm = new Date().toISOString();
+    salvar();
+    if(fichaAtual === id) abrirFicha(id); else renderLista();
+    toast("Promovido a faixa " + nomeFaixa(a.faixa) + ".");
+  });
+
+  // registro de grau
+  $("#form-grau").addEventListener("submit", () => {
+    const id = $("#dlg-grau").dataset.id;
+    const a = ALUNOS.find(x => x.id === id); if(!a) return;
+    const i = a.graus.findIndex(g => !g);
+    if(i < 0){ toast("A faixa já possui os 4 graus."); return; }
+    a.graus[i] = $("#g-data").value;
+    a.atualizadoEm = new Date().toISOString();
+    salvar();
+    if(fichaAtual === id) abrirFicha(id); else renderLista();
+    toast((i + 1) + "º grau registrado.");
+  });
+
+  // atalhos
+  document.addEventListener("keydown", e => {
+    if(e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT" && document.activeElement.tagName !== "TEXTAREA"){
+      e.preventDefault(); $("#q").focus();
+    }
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "n"){ e.preventDefault(); abrirForm(null); }
+  });
+
+  // aviso de dados não salvos em backup
+  window.addEventListener("beforeunload", e => {
+    lsSet(KEY, JSON.stringify(ALUNOS));
+    if(NUVEM.url && NUVEM.pendente){ e.preventDefault(); e.returnValue = ""; }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
